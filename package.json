@@ -1,0 +1,96 @@
+{
+  "name": "ai-quota-monitor",
+  "productName": "AI Quota Monitor",
+  "version": "1.0.0",
+  "description": "Floating always-on-top monitor for ChatGPT and Claude usage quotas",
+  "main": "src/main/main.js",
+  "author": "kohsija",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "demo": "electron . --show",
+    "test": "node --test test/*.test.js",
+    "prepare:native": "node scripts/prepare-native.js",
+    "dist": "npm run prepare:native && electron-builder --win --x64",
+    "dist:portable": "npm run prepare:native && electron-builder --win portable --x64",
+    "dist:dir": "npm run prepare:native && electron-builder --win dir --x64"
+  },
+  "dependencies": {
+    "koffi": "3.5.0"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.aiquotamonitor.app",
+    "productName": "AI Quota Monitor",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json",
+      "!**/*.map",
+      "!node_modules/@koromix/**",
+      "!node_modules/koffi/vendor/**",
+      "!node_modules/koffi/doc/**",
+      "!node_modules/koffi/lib/**",
+      "!node_modules/koffi/src/koffi/src/**/*.{cc,hh,inc,c,h,S,asm,txt}"
+    ],
+    "asar": true,
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "AI-Quota-Monitor-${version}-${arch}-${target}.${ext}",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "portable": {
+      "artifactName": "AI-Quota-Monitor-${version}-portable.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "artifactName": "AI-Quota-Monitor-${version}-setup.exe",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "shortcutName": "AI Quota Monitor",
+      "runAfterFinish": true
+    },
+    "electronLanguages": [
+      "en-US",
+      "th"
+    ],
+    "compression": "maximum",
+    "extraResources": [
+      {
+        "from": "build/koffi",
+        "to": "koffi",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kohsija/ai-quota-monitor.git"
+  }
+}

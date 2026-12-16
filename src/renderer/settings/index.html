@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;" />
+  <title>AI Quota Monitor — Settings</title>
+  <link rel="stylesheet" href="settings.css" />
+</head>
+<body>
+  <aside class="nav">
+    <div class="brand"><img src="../../assets/icon.png" alt="" /><div><b>AI Quota Monitor</b><small id="ver"></small></div></div>
+    <button class="tab" data-tab="accounts"><span data-i18n="tabAccounts"></span></button>
+    <button class="tab" data-tab="display"><span data-i18n="tabDisplay"></span></button>
+    <button class="tab" data-tab="appearance"><span data-i18n="tabAppearance"></span></button>
+    <button class="tab" data-tab="behavior"><span data-i18n="tabBehavior"></span></button>
+    <button class="tab" data-tab="alerts"><span data-i18n="tabAlerts"></span></button>
+    <button class="tab" data-tab="hotkeys"><span data-i18n="tabHotkeys"></span></button>
+    <button class="tab" data-tab="about"><span data-i18n="tabAbout"></span></button>
+    <div class="navfoot">
+      <label class="lang"><span>🌐</span>
+        <select data-key="language"><option value="th">ไทย</option><option value="en">English</option></select>
+      </label>
+    </div>
+  </aside>
+
+  <main>
+    <!-- ACCOUNTS -->
+    <section class="page" id="p-accounts">
+      <h1 data-i18n="tabAccounts"></h1>
+      <p class="lead" data-i18n="accountsLead"></p>
+      <div class="cards" id="accountCards"></div>
+    </section>
+
+    <!-- DISPLAY -->
+    <section class="page" id="p-display">
+      <h1 data-i18n="tabDisplay"></h1>
+      <h3 data-i18n="mode"></h3>
+      <div class="modes" id="modes"></div>
+      <div class="grid2">
+        <div class="field"><label data-i18n="orientation"></label>
+          <select data-key="widget.orientation"><option value="vertical" data-i18n="vertical"></option><option value="horizontal" data-i18n="horizontal"></option></select>
+          <small data-i18n="orientationHint"></small></div>
+        <div class="field"><label data-i18n="graphRange"></label>
+          <select data-key="widget.graphRange" data-type="number"><option value="6">6h</option><option value="12">12h</option><option value="24">24h</option><option value="48">48h</option><option value="72">3d</option><option value="168">7d</option></select></div>
+      </div>
+      <h3 data-i18n="show"></h3>
+      <div class="toggles">
+        <label class="tg"><input type="checkbox" data-key="widget.providers.claude" /><span>Claude</span></label>
+        <label class="tg"><input type="checkbox" data-key="widget.providers.chatgpt" /><span>ChatGPT</span></label>
+        <label class="tg"><input type="checkbox" data-key="widget.showRemaining" /><span data-i18n="showRemaining"></span></label>
+        <label class="tg"><input type="checkbox" data-key="widget.showResetTimes" /><span data-i18n="showResetTimes"></span></label>
+        <label class="tg"><input type="checkbox" data-key="widget.showPace" /><span data-i18n="showPace"></span></label>
+        <label class="tg"><input type="checkbox" data-key="widget.showExtras" /><span data-i18n="showExtras"></span></label>
+        <label class="tg"><input type="checkbox" data-key="widget.showAccount" /><span data-i18n="showAccount"></span></label>
+        <label class="tg"><input type="checkbox" data-key="widget.showUpdated" /><span data-i18n="showUpdated"></span></label>
+        <label class="tg"><input type="checkbox" data-key="widget.colorByLevel" /><span data-i18n="colorByLevel"></span></label>
+      </div>
+      <div class="field"><label data-i18n="order"></label>
+        <div class="order"><span id="orderLabel"></span><button class="btn small" id="swapOrder" data-i18n="swap"></button></div></div>
+    </section>
+
+    <!-- APPEARANCE -->
+    <section class="page" id="p-appearance">
+      <h1 data-i18n="tabAppearance"></h1>
+      <h3 data-i18n="theme"></h3>
+      <div class="themes" id="themes"></div>
+      <div class="grid2">
+        <div class="field"><label><span data-i18n="scale"></span> <output data-for="widget.scale"></output></label><input type="range" min="0.6" max="2" step="0.05" data-key="widget.scale" data-type="number" /><small data-i18n="scaleHint"></small></div>
+        <div class="field"><label><span data-i18n="opacity"></span> <output data-for="widget.opacity"></output></label><input type="range" min="0.2" max="1" step="0.01" data-key="widget.opacity" data-type="number" /></div>
+        <div class="field"><label><span data-i18n="bgOpacity"></span> <output data-for="widget.bgOpacity"></output></label><input type="range" min="0" max="1" step="0.01" data-key="widget.bgOpacity" data-type="number" /></div>
+        <div class="field"><label><span data-i18n="cornerRadius"></span> <output data-for="widget.cornerRadius"></output></label><input type="range" min="0" max="28" step="1" data-key="widget.cornerRadius" data-type="number" /></div>
+        <div class="field"><label data-i18n="font"></label>
+          <select data-key="widget.fontFamily"><option value="system" data-i18n="fontSystem"></option><option value="rounded" data-i18n="fontRounded"></option><option value="mono" data-i18n="fontMono"></option></select></div>
+        <div class="field"><label data-i18n="accent"></label>
+          <div class="colors"><label>Claude <input type="color" data-key="widget.accent.claude" /></label><label>ChatGPT <input type="color" data-key="widget.accent.chatgpt" /></label><button class="btn small" id="resetColors" data-i18n="resetColors"></button></div></div>
+      </div>
+      <div class="toggles"><label class="tg"><input type="checkbox" data-key="widget.blurFade" /><span data-i18n="blurFade"></span></label></div>
+    </section>
+
+    <!-- BEHAVIOR -->
+    <section class="page" id="p-behavior">
+      <h1 data-i18n="tabBehavior"></h1>
+      <div class="toggles">
+        <label class="tg"><input type="checkbox" data-key="widget.alwaysOnTop" /><span data-i18n="alwaysOnTop"></span></label>
+        <label class="tg"><input type="checkbox" data-key="widget.surviveShowDesktop" /><span data-i18n="surviveShowDesktop"></span></label>
+        <label class="tg"><input type="checkbox" data-key="widget.hideOnFullscreen" /><span data-i18n="hideOnFullscreen"></span></label>
+        <label class="tg"><input type="checkbox" data-key="widget.lockPosition" /><span data-i18n="lockPosition"></span></label>
+        <label class="tg"><input type="checkbox" data-key="widget.clickThrough" /><span data-i18n="clickThrough"></span></label>
+        <label class="tg"><input type="checkbox" data-key="widget.snapToEdges" /><span data-i18n="snapToEdges"></span></label>
+        <label class="tg"><input type="checkbox" data-key="startup.launchAtLogin" /><span data-i18n="launchAtLogin"></span></label>
+        <label class="tg"><input type="checkbox" data-key="startup.startHidden" /><span data-i18n="startHidden"></span></label>
+        <label class="tg"><input type="checkbox" data-key="refresh.onResume" /><span data-i18n="onResume"></span></label>
+        <label class="tg"><input type="checkbox" data-key="demo" /><span data-i18n="demo"></span></label>
+      </div>
+      <div class="grid2">
+        <div class="field"><label data-i18n="interval"></label>
+          <select data-key="refresh.intervalSec" data-type="number"><option value="30">30 s</option><option value="60">1 min</option><option value="120">2 min</option><option value="300">5 min</option><option value="600">10 min</option><option value="1800">30 min</option></select>
+          <small data-i18n="intervalHint"></small></div>
+        <div class="field"><label data-i18n="position"></label><button class="btn" id="resetPos" data-i18n="resetPos"></button></div>
+      </div>
+    </section>
+
+    <!-- ALERTS -->
+    <section class="page" id="p-alerts">
+      <h1 data-i18n="tabAlerts"></h1>
+      <div class="toggles">
+        <label class="tg"><input type="checkbox" data-key="alerts.enabled" /><span data-i18n="alertsEnabled"></span></label>
+        <label class="tg"><input type="checkbox" data-key="alerts.onReset" /><span data-i18n="alertsReset"></span></label>
+        <label class="tg"><input type="checkbox" data-key="alerts.sound" /><span data-i18n="alertsSound"></span></label>
+      </div>
+      <div class="field"><label data-i18n="thresholds"></label>
+        <input type="text" id="thresholds" placeholder="25, 10" /><small data-i18n="thresholdsHint"></small></div>
+    </section>
+
+    <!-- HOTKEYS -->
+    <section class="page" id="p-hotkeys">
+      <h1 data-i18n="tabHotkeys"></h1>
+      <p class="lead" data-i18n="hotkeysLead"></p>
+      <div class="hotkeys">
+        <label><span data-i18n="hkToggle"></span><input class="hk" data-key="hotkeys.toggleWidget" readonly /></label>
+        <label><span data-i18n="hkClick"></span><input class="hk" data-key="hotkeys.toggleClickThrough" readonly /></label>
+        <label><span data-i18n="hkMode"></span><input class="hk" data-key="hotkeys.cycleMode" readonly /></label>
+        <label><span data-i18n="hkRefresh"></span><input class="hk" data-key="hotkeys.refresh" readonly /></label>
+      </div>
+      <p class="note" id="hkStatus"></p>
+      <h3 data-i18n="mouse"></h3>
+      <ul class="tips" id="mouseTips"></ul>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="page" id="p-about">
+      <h1 data-i18n="tabAbout"></h1>
+      <div class="about" id="aboutBox"></div>
+      <div class="row">
+        <button class="btn" id="clearHistory" data-i18n="clearHistory"></button>
+        <button class="btn" id="resetAll" data-i18n="resetAll"></button>
+        <button class="btn danger" id="quitApp" data-i18n="quitApp"></button>
+      </div>
+    </section>
+  </main>
+  <div id="toast"></div>
+  <script src="../../shared/i18n.js"></script>
+  <script src="../shared/render-utils.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>
