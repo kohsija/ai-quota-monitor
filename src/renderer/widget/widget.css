@@ -53,6 +53,8 @@ body.font-mono { font-family: "Cascadia Mono", "Consolas", "Noto Sans Mono", "Le
 }
 .toolbar button:hover { background: var(--chip); color: var(--fg); }
 .toolbar svg { width: 1.05em; height: 1.05em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.toolbar button.on { color: var(--accent-ui, #7C8CFF); background: var(--chip); }
+.toolbar button.on svg { fill: currentColor; }
 .toolbar button.spin svg { animation: spin .9s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 

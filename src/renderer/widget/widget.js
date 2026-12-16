@@ -264,6 +264,9 @@
     $widget.style.setProperty('--bga', ws.bgOpacity);
     $widget.style.setProperty('--radius', ws.mode === 'mini' && ws.orientation === 'horizontal' ? '999px' : `${ws.cornerRadius}px`);
 
+    const pin = document.getElementById('pinBtn');
+    pin.classList.toggle('on', ws.alwaysOnTop);
+    pin.title = (lang === 'th' ? 'อยู่บนสุดเสมอ: ' : 'Always on top: ') + (ws.alwaysOnTop ? (lang === 'th' ? 'เปิด' : 'on') : (lang === 'th' ? 'ปิด' : 'off'));
     const list = providers();
     let html;
     if (!list.length) {
@@ -300,6 +303,7 @@
       case 'refresh': $toolbar.querySelector('[data-act="refresh"]').classList.add('spin'); aqm.refresh(); break;
       case 'mode': aqm.updateSettings({ widget: { mode: MODES[(MODES.indexOf(W().mode) + 1) % MODES.length] } }); break;
       case 'settings': aqm.openSettings(); break;
+      case 'pin': aqm.updateSettings({ widget: { alwaysOnTop: !W().alwaysOnTop } }); break;
       case 'hide': aqm.hide(); break;
       case 'login': aqm.login(el.dataset.id); break;
       default: break;

@@ -238,6 +238,7 @@ function startDrag() {
   const start = screen.getCursorScreenPoint();
   const b = widget.getBounds();
   const began = Date.now();
+  if (guard) guard.dragging = true;
   drag = setInterval(() => {
     if (!widget || widget.isDestroyed() || Date.now() - began > 120_000) return endDrag();
     const p = screen.getCursorScreenPoint();
@@ -249,6 +250,7 @@ function endDrag(save = true) {
   if (!drag) return;
   clearInterval(drag);
   drag = null;
+  if (guard) { guard.dragging = false; guard.lastGood = null; }
   if (!save || !widget || widget.isDestroyed()) return;
   let b = widget.getBounds();
   if (S().widget.snapToEdges) b = snap(b);

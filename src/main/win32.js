@@ -138,6 +138,15 @@ class DesktopGuard {
     this.reshows = (this.reshows || 0) + 1;
     if (this.reshows <= 50 || this.reshows % 100 === 0) console.info(`[guard] re-show #${this.reshows} (${reason})`);
     const o = this.getOptions();
+    const good = this.lastGood;
+    this.settleUntil = Date.now() + 1500;
+    const restorePos = () => {
+      if (!good || w.isDestroyed() || this.dragging) return;
+      const b = w.getBounds();
+      if (b.x !== good.x || b.y !== good.y) w.setBounds({ x: good.x, y: good.y, width: b.width, height: b.height });
+    };
+    setTimeout(restorePos, 60);
+    setTimeout(restorePos, 600);
     if (this.a) {
       this.a.ShowWindow(this.hwnd, SW_SHOWNOACTIVATE);
       this.a.SetWindowPos(this.hwnd, o.alwaysOnTop ? HWND_TOPMOST : HWND_NOTOPMOST, 0, 0, 0, 0,
@@ -182,6 +191,10 @@ class DesktopGuard {
     }
 
     if (!o.wantVisible || !o.survive) return;
+    // Remember the last good position so a shell restore can't shift the widget.
+    if (!w.isMinimized() && w.isVisible() && (!this.a || !this.a.IsIconic(this.hwnd))) {
+      if (!this.settleUntil || Date.now() > this.settleUntil) this.lastGood = w.getBounds();
+    }
     if (!this.a) {
       if (w.isMinimized() || !w.isVisible()) this.reshow();
       return;

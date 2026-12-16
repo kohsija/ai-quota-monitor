@@ -20,6 +20,14 @@ function appDataDir() {
 function candidateProfiles() {
   const base = appDataDir();
   const roots = ['Claude', 'Claude-3p', 'AnthropicClaude'].map((n) => path.join(base, n));
+  // Microsoft Store (MSIX) installs keep their data in the package's LocalCache.
+  const pkgs = path.join(process.env.LOCALAPPDATA || path.join(os.homedir(), 'AppData', 'Local'), 'Packages');
+  try {
+    for (const d of fs.readdirSync(pkgs)) {
+      if (!/^(Claude|AnthropicClaude|Anthropic\.Claude)_/i.test(d)) continue;
+      for (const sub of [['LocalCache', 'Roaming', 'Claude'], ['LocalCache', 'Local', 'Claude'], ['LocalState']]) roots.push(path.join(pkgs, d, ...sub));
+    }
+  } catch { /* no packages dir */ }
   const out = [];
   for (const root of roots) {
     if (!fs.existsSync(root)) continue;
