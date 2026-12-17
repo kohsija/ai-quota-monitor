@@ -9,17 +9,17 @@ body {
 }
 body.font-rounded { font-family: "Segoe UI Variable Display", "Nunito", "Noto Sans Thai UI", "Leelawadee UI", system-ui, sans-serif; }
 body.font-mono { font-family: "Cascadia Mono", "Consolas", "Noto Sans Mono", "Leelawadee UI", monospace; }
-#stage { display: inline-block; padding: 10px; }
+#stage { display: inline-block; padding: 0; }
 .num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
 
 /* ============================================================ themes */
 :root { --bga: .78; --radius: 14px; --warn: #F5B83D; --bad: #F0525B; }
-.widget[data-theme="midnight"] { --bg1: 17,19,28; --bg2: 22,25,37; --fg: #EEF1F7; --muted: #8B94A7; --track: rgba(255,255,255,.085); --line: rgba(255,255,255,.08); --chip: rgba(255,255,255,.06); --shadow: 0 6px 24px rgba(0,0,0,.45); }
-.widget[data-theme="frost"]    { --bg1: 250,251,254; --bg2: 238,242,249; --fg: #192131; --muted: #5F6B80; --track: rgba(16,24,40,.09); --line: rgba(16,24,40,.08); --chip: rgba(16,24,40,.05); --shadow: 0 6px 22px rgba(20,30,60,.22); --warn: #D98B00; --bad: #D92D3A; }
-.widget[data-theme="neon"]     { --bg1: 12,7,28; --bg2: 26,9,46; --fg: #F6F1FF; --muted: #A496D6; --track: rgba(170,130,255,.14); --line: rgba(190,140,255,.35); --chip: rgba(170,130,255,.12); --shadow: 0 0 0 1px rgba(190,140,255,.35), 0 0 28px rgba(140,80,255,.35); --warn: #FFD43B; --bad: #FF3D7F; }
-.widget[data-theme="mono"]     { --bg1: 18,18,18; --bg2: 26,26,26; --fg: #F5F5F5; --muted: #9A9A9A; --track: rgba(255,255,255,.1); --line: rgba(255,255,255,.1); --chip: rgba(255,255,255,.07); --shadow: 0 6px 22px rgba(0,0,0,.5); --warn: #D6D6D6; --bad: #FFFFFF; }
-.widget[data-theme="sunset"]   { --bg1: 46,18,52; --bg2: 92,34,44; --fg: #FFF4EE; --muted: #E3B7B0; --track: rgba(255,220,200,.14); --line: rgba(255,200,180,.16); --chip: rgba(255,220,200,.1); --shadow: 0 8px 26px rgba(60,10,30,.5); --warn: #FFC857; --bad: #FF5C6C; }
-.widget[data-theme="ocean"]    { --bg1: 6,30,48; --bg2: 8,62,78; --fg: #E9FBFF; --muted: #8CC3D1; --track: rgba(160,230,255,.13); --line: rgba(160,230,255,.14); --chip: rgba(160,230,255,.09); --shadow: 0 8px 26px rgba(0,20,40,.5); --warn: #FFD166; --bad: #FF6B6B; }
+.widget[data-theme="midnight"] { --bg1: 17,19,28; --bg2: 22,25,37; --fg: #EEF1F7; --muted: #8B94A7; --track: rgba(255,255,255,.085); --line: rgba(255,255,255,.08); --chip: rgba(255,255,255,.06); --shadow: none; }
+.widget[data-theme="frost"]    { --bg1: 250,251,254; --bg2: 238,242,249; --fg: #192131; --muted: #5F6B80; --track: rgba(16,24,40,.09); --line: rgba(16,24,40,.08); --chip: rgba(16,24,40,.05); --shadow: none; --warn: #D98B00; --bad: #D92D3A; }
+.widget[data-theme="neon"]     { --bg1: 12,7,28; --bg2: 26,9,46; --fg: #F6F1FF; --muted: #A496D6; --track: rgba(170,130,255,.14); --line: rgba(190,140,255,.35); --chip: rgba(170,130,255,.12); --shadow: none; --warn: #FFD43B; --bad: #FF3D7F; }
+.widget[data-theme="mono"]     { --bg1: 18,18,18; --bg2: 26,26,26; --fg: #F5F5F5; --muted: #9A9A9A; --track: rgba(255,255,255,.1); --line: rgba(255,255,255,.1); --chip: rgba(255,255,255,.07); --shadow: none; --warn: #D6D6D6; --bad: #FFFFFF; }
+.widget[data-theme="sunset"]   { --bg1: 46,18,52; --bg2: 92,34,44; --fg: #FFF4EE; --muted: #E3B7B0; --track: rgba(255,220,200,.14); --line: rgba(255,200,180,.16); --chip: rgba(255,220,200,.1); --shadow: none; --warn: #FFC857; --bad: #FF5C6C; }
+.widget[data-theme="ocean"]    { --bg1: 6,30,48; --bg2: 8,62,78; --fg: #E9FBFF; --muted: #8CC3D1; --track: rgba(160,230,255,.13); --line: rgba(160,230,255,.14); --chip: rgba(160,230,255,.09); --shadow: none; --warn: #FFD166; --bad: #FF6B6B; }
 .widget[data-theme="mono"] .prov { --accent: #FFFFFF !important; }
 
 .widget {
@@ -27,7 +27,7 @@ body.font-mono { font-family: "Cascadia Mono", "Consolas", "Noto Sans Mono", "Le
   display: inline-block;
   border-radius: var(--radius);
   background: linear-gradient(140deg, rgba(var(--bg1), var(--bga)), rgba(var(--bg2), var(--bga)));
-  box-shadow: var(--shadow);
+  box-shadow: none;
   outline: 1px solid var(--line);
   outline-offset: -1px;
   transition: opacity .25s ease;
