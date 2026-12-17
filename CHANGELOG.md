@@ -3,6 +3,15 @@
 All notable changes to AI Quota Monitor are recorded here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.0.2] - 2026-12-17
+
+### Changed
+- Snap to screen edges now puts the widget flush against the edge (gap 0 px instead of 8 px).
+  Snap distance widened from 18 px to 24 px so it catches more easily.
+
+### Added
+- Setting "Gap from screen edge when snapped" (Settings → Behavior, 0–40 px, default 0).
+
 ## [1.0.1] - 2026-12-17
 
 ### Fixed
@@ -39,5 +48,6 @@ First public release.
 - Logs in `%APPDATA%\AI Quota Monitor\logs\main.log` and a secret-free `status.json` for diagnostics.
 - Windows installer (NSIS, per-user) and portable exe built by GitHub Actions.
 
+[1.0.2]: https://github.com/kohsija/ai-quota-monitor/releases/tag/v1.0.2
 [1.0.1]: https://github.com/kohsija/ai-quota-monitor/releases/tag/v1.0.1
 [1.0.0]: https://github.com/kohsija/ai-quota-monitor/releases/tag/v1.0.0

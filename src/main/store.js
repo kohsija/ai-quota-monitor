@@ -38,6 +38,7 @@ const DEFAULTS = Object.freeze({
     surviveShowDesktop: true,
     hideOnFullscreen: false,
     snapToEdges: true,
+    snapGap: 0, // px left between widget and screen edge when snapped (0 .. 40)
   },
   refresh: {
     intervalSec: 120, // 30 .. 3600
@@ -83,6 +84,7 @@ const RANGES = {
   'widget.bgOpacity': [0, 1],
   'widget.graphRange': [1, 168],
   'widget.cornerRadius': [0, 28],
+  'widget.snapGap': [0, 40],
   'refresh.intervalSec': [30, 3600],
 };
 

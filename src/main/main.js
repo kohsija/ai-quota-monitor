@@ -260,11 +260,12 @@ function endDrag(save = true) {
 
 function snap(b) {
   const wa = screen.getDisplayMatching(b).workArea;
-  const T = 18;
-  if (Math.abs(b.x - wa.x) < T) b.x = wa.x + 8;
-  if (Math.abs(b.y - wa.y) < T) b.y = wa.y + 8;
-  if (Math.abs(wa.x + wa.width - (b.x + b.width)) < T) b.x = wa.x + wa.width - b.width - 8;
-  if (Math.abs(wa.y + wa.height - (b.y + b.height)) < T) b.y = wa.y + wa.height - b.height - 8;
+  const T = 24; // snap distance (px)
+  const g = Math.max(0, Math.min(40, Number(S().widget.snapGap) || 0)); // gap left at the edge
+  if (Math.abs(b.x - wa.x) < T) b.x = wa.x + g;
+  if (Math.abs(b.y - wa.y) < T) b.y = wa.y + g;
+  if (Math.abs(wa.x + wa.width - (b.x + b.width)) < T) b.x = wa.x + wa.width - b.width - g;
+  if (Math.abs(wa.y + wa.height - (b.y + b.height)) < T) b.y = wa.y + wa.height - b.height - g;
   return b;
 }
 

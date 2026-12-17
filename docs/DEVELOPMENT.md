@@ -98,5 +98,6 @@ npx electron-builder --win --x64 --publish never
 
 | Version | Date | Notes |
 |---|---|---|
+| 1.0.2 | 2026-12-17 | Snap flush to screen edge; configurable snap gap |
 | 1.0.1 | 2026-12-17 | Removed clipped shadow (faint rectangle) around the widget |
 | 1.0.0 | 2026-12-16 | First release: 5 modes, 6 themes, Win+D survival, Claude + ChatGPT sources |

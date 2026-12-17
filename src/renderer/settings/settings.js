@@ -17,7 +17,7 @@
       cornerRadius: 'ความโค้งมุม', font: 'ฟอนต์', fontSystem: 'ระบบ (Segoe UI)', fontRounded: 'มน', fontMono: 'Monospace',
       accent: 'สีประจำบริการ', resetColors: 'คืนค่าสี', blurFade: 'จางลงเมื่อเมาส์ไม่ได้ชี้ (ลดการรบกวนสายตา)',
       alwaysOnTop: 'อยู่บนสุดเสมอ', surviveShowDesktop: 'ไม่หายเมื่อกด Show desktop (Win+D / Win+M)', hideOnFullscreen: 'ซ่อนอัตโนมัติเมื่อเล่นเกม/ดูวิดีโอเต็มจอ',
-      lockPosition: 'ล็อกตำแหน่ง (ลากไม่ได้)', clickThrough: 'คลิกทะลุ (เมาส์ผ่านวิดเจ็ตได้)', snapToEdges: 'ดูดติดขอบจอ',
+      lockPosition: 'ล็อกตำแหน่ง (ลากไม่ได้)', clickThrough: 'คลิกทะลุ (เมาส์ผ่านวิดเจ็ตได้)', snapToEdges: 'ดูดติดขอบจอ', snapGap: 'ระยะห่างจากขอบจอเมื่อดูดติด (px)', snapGapHint: '0 = ชิดขอบจอพอดี',
       launchAtLogin: 'เปิดอัตโนมัติเมื่อเข้า Windows', startHidden: 'เริ่มแบบซ่อน (อยู่ใน tray)', onResume: 'รีเฟรชทันทีหลังเครื่องตื่นจาก sleep', demo: 'โหมดตัวอย่าง (ข้อมูลจำลอง)',
       interval: 'ความถี่ในการรีเฟรช', intervalHint: 'แนะนำ 1–2 นาที ตัวนับถอยหลังเดินทุกวินาทีอยู่แล้ว', position: 'ตำแหน่งวิดเจ็ต', resetPos: 'ย้ายกลับมุมขวาบน',
       alertsEnabled: 'แจ้งเตือนเมื่อโควต้าใกล้หมด', alertsReset: 'แจ้งเตือนเมื่อโควต้ารีเซ็ต', alertsSound: 'มีเสียง',
@@ -50,7 +50,7 @@
       cornerRadius: 'Corner radius', font: 'Font', fontSystem: 'System (Segoe UI)', fontRounded: 'Rounded', fontMono: 'Monospace',
       accent: 'Service colours', resetColors: 'Reset colours', blurFade: 'Fade when the mouse is away',
       alwaysOnTop: 'Always on top', surviveShowDesktop: 'Stay visible on Show desktop (Win+D / Win+M)', hideOnFullscreen: 'Auto-hide for fullscreen games/videos',
-      lockPosition: 'Lock position', clickThrough: 'Click-through', snapToEdges: 'Snap to screen edges',
+      lockPosition: 'Lock position', clickThrough: 'Click-through', snapToEdges: 'Snap to screen edges', snapGap: 'Gap from screen edge when snapped (px)', snapGapHint: '0 = flush with the screen edge',
       launchAtLogin: 'Start with Windows', startHidden: 'Start hidden (tray only)', onResume: 'Refresh after waking from sleep', demo: 'Demo mode (sample data)',
       interval: 'Refresh interval', intervalHint: '1–2 minutes recommended; countdowns tick every second anyway', position: 'Widget position', resetPos: 'Move to top-right',
       alertsEnabled: 'Notify when quota runs low', alertsReset: 'Notify when quota resets', alertsSound: 'Play sound',
@@ -123,7 +123,7 @@
   }
 
   function fmtOut(key, v) {
-    if (key === 'widget.cornerRadius') return `${v}px`;
+    if (key === 'widget.cornerRadius' || key === 'widget.snapGap') return `${v}px`;
     if (key === 'widget.scale') return `${Math.round(v * 100)}%`;
     return `${Math.round(v * 100)}%`;
   }
