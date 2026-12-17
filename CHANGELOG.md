@@ -1,0 +1,43 @@
+# Changelog
+
+All notable changes to AI Quota Monitor are recorded here.
+Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
+
+## [1.0.1] - 2026-12-17
+
+### Fixed
+- Removed the faint dark rectangle around the widget. The CSS drop shadow was wider than the
+  10 px transparent margin of the window, so Windows clipped it into a visible square halo.
+  All six themes now render without a shadow and the window hugs the rounded widget exactly
+  (`#stage` padding 0). The neon theme keeps its 1 px glow line via the outline instead.
+
+### Changed
+- Version bumped to 1.0.1 (`package.json`).
+
+## [1.0.0] - 2026-12-16
+
+First public release.
+
+### Added
+- Floating, frameless, transparent widget that stays on top of other windows and survives
+  **Win+D** / **Win+M** (Show desktop / Minimize all) through a native Win32 watchdog (koffi FFI).
+- One-click always-on-top toggle (pin button on the toolbar, tray menu, Settings → Behavior).
+- Data for **Claude** (5-hour session, weekly, Opus/Sonnet weekly, extra usage, per-product breakdown)
+  and **ChatGPT** (5-hour and weekly Codex/ChatGPT limits, credits, feature limits such as
+  Deep research and Agent mode).
+- Data sources, chosen automatically: in-app web sign-in (separate session per service),
+  Codex CLI credentials (`~/.codex/auth.json`, read-only), Claude Code credentials
+  (`~/.claude/.credentials.json`, read-only), Claude Desktop cookie import (non-MSIX installs).
+- Five display modes: Detailed, Compact, Rings, Mini, Graph (8-day history); horizontal or vertical.
+- Six themes: Midnight, Frost, Neon, Mono, Sunset, Ocean; scale, opacity, background opacity, fonts,
+  per-provider accent colors, provider order and visibility.
+- Pace marker (are you using quota faster than the window elapses), live reset countdowns.
+- Notifications at configurable thresholds (default 25 % and 10 % left) and on quota reset.
+- Global hotkeys (show/hide, lock, cycle mode, refresh), click-through, lock position, snap to edges,
+  auto-hide over full-screen apps, start with Windows, start hidden.
+- Thai / English UI.
+- Logs in `%APPDATA%\AI Quota Monitor\logs\main.log` and a secret-free `status.json` for diagnostics.
+- Windows installer (NSIS, per-user) and portable exe built by GitHub Actions.
+
+[1.0.1]: https://github.com/kohsija/ai-quota-monitor/releases/tag/v1.0.1
+[1.0.0]: https://github.com/kohsija/ai-quota-monitor/releases/tag/v1.0.0

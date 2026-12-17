@@ -86,6 +86,8 @@ A floating, always-on-top Windows widget that shows your remaining **ChatGPT** a
 
 ## พัฒนา / Development
 
+See [CHANGELOG.md](CHANGELOG.md) for release history and [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for development notes (architecture, data sources, build, release process).
+
 ```bash
 npm install
 npm test            # unit tests (parsers, settings, alerts, i18n)

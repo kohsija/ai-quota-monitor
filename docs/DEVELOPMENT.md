@@ -1,0 +1,102 @@
+# Development notes
+
+Working notes for maintaining AI Quota Monitor. User-facing docs are in the [README](../README.md);
+release history is in the [CHANGELOG](../CHANGELOG.md).
+
+## Stack
+
+| Part | Choice | Why |
+|---|---|---|
+| Runtime | Electron 45 (Node 24) | Transparent always-on-top windows, web UI, one exe |
+| Native | koffi 3.5 (FFI to user32/kernel32/crypt32) | Win32 calls with no C++ toolchain; prebuilt binary |
+| Packaging | electron-builder 26 | NSIS installer + portable exe |
+| Tests | `node --test` | Parser/settings/alerts tests, no extra deps |
+
+## Repository layout
+
+```
+src/main/main.js          app lifecycle, windows, tray, IPC, refresh scheduler, alerts, screenshots mode
+src/main/win32.js         DesktopGuard: Win+D/Win+M survival, topmost re-assert, full-screen detection
+src/main/logger.js        console mirror to %APPDATA%\AI Quota Monitor\logs\main.log (1 MB rotation)
+src/main/store.js         settings defaults, sanitizing, atomic save
+src/main/history.js       8-day history (2-minute gap) for graph mode
+src/main/alerts.js        threshold / reset notifications
+src/main/demo.js          demo data for --demo and screenshots
+src/main/providers/       claude.js, chatgpt.js, http.js, parse.js, desktop-import.js
+src/preload/preload.js    window.aqm bridge (contextIsolation, sandbox)
+src/renderer/widget/      widget UI: 5 modes, 6 themes, auto-size via ResizeObserver
+src/renderer/settings/    settings UI: 7 tabs, TH/EN
+src/shared/i18n.js        strings and duration formatting
+test/parse.test.js        12 unit tests
+scripts/prepare-native.js copies koffi win32_x64 binary to build/koffi
+.github/workflows/build.yml  Windows build on every push; release on tag v*
+```
+
+## Data sources
+
+| Provider | Endpoint | Auth |
+|---|---|---|
+| Claude | `GET claude.ai/api/organizations` → chat org → `/api/organizations/{uuid}/usage` | Web session (`persist:claude`) |
+| Claude | `GET api.anthropic.com/api/oauth/usage` + `anthropic-beta: oauth-2025-04-20` | `~/.claude/.credentials.json` `claudeAiOauth` |
+| ChatGPT | `GET chatgpt.com/backend-api/wham/usage` | `~/.codex/auth.json` bearer + `chatgpt-account-id`, or web session `/api/auth/session` |
+| ChatGPT | `POST chatgpt.com/backend-api/conversation/init` → `limits_progress` | Same as above |
+
+Rules: credentials of Codex CLI / Claude Code are read-only (never refreshed or rewritten);
+tokens and cookies are never logged or written to `status.json`. These endpoints are unofficial
+and can change; parsers in `parse.js` are defensive and covered by tests.
+
+Refresh: every 120 s by default; on error back off 30 s → 15 min; auth errors retry every 5 min.
+Cloudflare challenges fall back to a hidden BrowserWindow that reads the JSON body.
+
+## Window behaviour (Windows)
+
+- Widget: `frame:false`, `transparent:true`, `hasShadow:false`, `skipTaskbar`, `alwaysOnTop('screen-saver')`.
+- `DesktopGuard` (win32.js): on minimize re-show; 250 ms watchdog re-shows with `SW_SHOWNOACTIVATE`
+  when the window is iconic/hidden or the shell desktop (WorkerW/Progman/Shell_TrayWnd) takes focus;
+  re-asserts `HWND_TOPMOST`; sets `WS_EX_TOOLWINDOW`; restores the last good position (skipped while dragging).
+- Dragging is manual (pointer events → main polls cursor every 8 ms) so the window can stay non-resizable.
+- Window size follows the widget via ResizeObserver → `widget:resize`.
+- **Do not add CSS shadows outside the widget box.** The window is exactly the widget size;
+  anything drawn outside is clipped to a rectangle (this was the 1.0.1 bug).
+
+## Build
+
+```bash
+npm ci
+npm test
+npm run prepare:native          # copies koffi.node for win32_x64 into build/koffi
+npx electron-builder --win --x64 --publish never
+```
+
+- koffi's binary ships through `extraResources` (`build/koffi` → `resources/koffi`); `@koromix/*`
+  is excluded from the asar; keep `node_modules/koffi/src/koffi/src/static.cjs`.
+- On Linux the portable target builds with wine64; the NSIS installer needs wine32, so the
+  installer is built by GitHub Actions (`windows-latest`).
+
+## Release process
+
+1. Bump `version` in `package.json` (and `package-lock.json`), add a CHANGELOG entry.
+2. Push to `main`; Actions builds and uploads the exes as a workflow artifact.
+3. Create the tag/release `vX.Y.Z` (push the tag, or `gh release create vX.Y.Z --target <sha>`);
+   the tag build attaches `AI-Quota-Monitor-X.Y.Z-setup.exe` and `-portable.exe`.
+
+## Local diagnostics
+
+- Logs: `%APPDATA%\AI Quota Monitor\logs\main.log` (`[guard] re-show #n (reason)` lines show Win+D handling).
+- `status.json` next to the settings file: last result per provider, no secrets.
+- `npm start -- --demo` runs with demo data; `AQM_SCREENSHOT_DIR` + `AQM_SHOTS="mode:theme[:h|v]"`
+  renders screenshots headlessly (used for docs/screenshots).
+- Launch the app via Explorer (not from a sandboxed shell) so `%APPDATA%` is the real one.
+
+## Known limitations
+
+- Claude Desktop from the Microsoft Store (MSIX) keeps cookies where they cannot be imported,
+  so Claude needs a one-time sign-in inside the widget.
+- Usage endpoints are undocumented; a provider change may need a parser update.
+
+## History
+
+| Version | Date | Notes |
+|---|---|---|
+| 1.0.1 | 2026-12-17 | Removed clipped shadow (faint rectangle) around the widget |
+| 1.0.0 | 2026-12-16 | First release: 5 modes, 6 themes, Win+D survival, Claude + ChatGPT sources |
