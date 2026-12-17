@@ -197,7 +197,11 @@ function createWidget() {
   widget.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   widget.webContents.on('will-navigate', (e) => e.preventDefault());
 
-  widget.once('ready-to-show', () => {
+  let shown = false;
+  const firstShow = (why) => {
+    if (shown || !widget || widget.isDestroyed()) return;
+    shown = true;
+    console.info(`[widget] first show (${why})`);
     applyWidgetSettings();
     if (!S().startup.startHidden || process.argv.includes('--show')) widget.showInactive();
     else widgetVisible = false;
@@ -208,7 +212,11 @@ function createWidget() {
     guard.onFullscreenRestore = () => applyWidgetSettings();
     guard.start();
     broadcast();
-  });
+    scheduleStartupReveal();
+  };
+  widget.once('ready-to-show', () => firstShow('ready-to-show'));
+  // At Windows sign-in the GPU/compositor can be slow and ready-to-show may never fire.
+  setTimeout(() => firstShow('timeout'), 4000);
 
   // Right-click on the draggable area → our menu, not the system menu.
   widget.on('system-context-menu', (e) => { e.preventDefault(); popupMenu(); });
@@ -276,6 +284,31 @@ function applyWidgetSettings() {
   widget.setAlwaysOnTop(w.alwaysOnTop, 'screen-saver');
   widget.setMovable(!w.lockPosition);
   widget.setIgnoreMouseEvents(w.clickThrough, { forward: true });
+}
+
+/**
+ * Make sure the widget is really on screen: shown, on top, opaque and repainted.
+ * Used after start-up (Windows sign-in starts Explorer, the taskbar and other apps
+ * around us, which can leave a transparent window unpainted or behind) and after
+ * display / session changes.
+ */
+function revealWidget(reason) {
+  if (!widget || widget.isDestroyed() || !widgetVisible) return;
+  if (guard && guard.hiddenForFullscreen) return;
+  const b = clampToScreen(widget.getBounds());
+  widget.setBounds(b);
+  if (widget.isMinimized()) widget.restore();
+  widget.showInactive();
+  applyWidgetSettings();
+  widget.webContents.invalidate();
+  if (reason) console.info(`[widget] reveal (${reason})`);
+}
+
+function scheduleStartupReveal() {
+  // Login is busy for the first ~30 s; re-assert a few times while the shell settles.
+  for (const ms of [1500, 4000, 8000, 15000, 30000]) {
+    setTimeout(() => revealWidget(ms <= 1500 ? 'startup' : null), ms).unref?.();
+  }
 }
 
 function showWidget() {
@@ -455,6 +488,7 @@ function registerHotkeys() {
 
 function applyLoginItem() {
   if (process.platform !== 'win32' && process.platform !== 'darwin') return;
+  if (!app.isPackaged) return; // never register the dev electron.exe
   const exe = process.env.PORTABLE_EXECUTABLE_FILE || process.execPath;
   try {
     app.setLoginItemSettings({ openAtLogin: S().startup.launchAtLogin, path: exe, args: [] });
@@ -545,9 +579,11 @@ app.whenReady().then(async () => {
 
   powerMonitor.on('resume', () => { if (S().refresh.onResume) setTimeout(() => refreshAll({ force: true }), 5000); });
   powerMonitor.on('unlock-screen', () => setTimeout(() => refreshAll(), 3000));
-  screen.on('display-removed', () => {
-    if (widget && !widget.isDestroyed()) widget.setBounds(clampToScreen(widget.getBounds()));
-  });
+  screen.on('display-removed', () => revealWidget('display-removed'));
+  screen.on('display-added', () => setTimeout(() => revealWidget('display-added'), 1500));
+  screen.on('display-metrics-changed', () => setTimeout(() => revealWidget(null), 800));
+  powerMonitor.on('unlock-screen', () => setTimeout(() => revealWidget('unlock'), 1000));
+  powerMonitor.on('resume', () => setTimeout(() => revealWidget('resume'), 2000));
   // Tick once a minute so "updated x min ago" and countdowns stay correct even if the renderer is throttled.
   setInterval(() => updateTray(), 60_000).unref();
 

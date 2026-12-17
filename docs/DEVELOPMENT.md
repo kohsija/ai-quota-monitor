@@ -101,6 +101,7 @@ Releases are built on the developer's Windows PC, not on GitHub Actions.
 
 | Version | Date | Notes |
 |---|---|---|
+| 1.0.3 | 2026-12-17 | Reliable show after Windows sign-in; launch at start-up on by default |
 | 1.0.2 | 2026-12-17 | Snap flush to screen edge; configurable snap gap |
 | 1.0.1 | 2026-12-17 | Removed clipped shadow (faint rectangle) around the widget |
 | 1.0.0 | 2026-12-16 | First release: 5 modes, 6 themes, Win+D survival, Claude + ChatGPT sources |

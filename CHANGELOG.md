@@ -3,6 +3,19 @@
 All notable changes to AI Quota Monitor are recorded here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.0.3] - 2026-12-17
+
+### Fixed
+- Widget now reliably appears after Windows sign-in without having to click the tray icon:
+  it is shown even if Electron's ready-to-show never fires (4 s fallback), and is re-shown,
+  re-asserted on top and repainted a few times during the first 30 s while Explorer starts.
+- Widget is re-shown and kept on screen after display changes, screen unlock and resume from sleep.
+
+### Changed
+- "Launch at Windows start-up" is now on by default for new installs
+  (existing settings are kept; turn it on in Settings → Behavior).
+- Development runs never register themselves as a start-up app.
+
 ## [1.0.2] - 2026-12-17
 
 ### Changed
@@ -48,6 +61,7 @@ First public release.
 - Logs in `%APPDATA%\AI Quota Monitor\logs\main.log` and a secret-free `status.json` for diagnostics.
 - Windows installer (NSIS, per-user) and portable exe built by GitHub Actions.
 
+[1.0.3]: https://github.com/kohsija/ai-quota-monitor/releases/tag/v1.0.3
 [1.0.2]: https://github.com/kohsija/ai-quota-monitor/releases/tag/v1.0.2
 [1.0.1]: https://github.com/kohsija/ai-quota-monitor/releases/tag/v1.0.1
 [1.0.0]: https://github.com/kohsija/ai-quota-monitor/releases/tag/v1.0.0

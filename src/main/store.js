@@ -62,7 +62,7 @@ const DEFAULTS = Object.freeze({
     refresh: 'Control+Alt+R',
   },
   startup: {
-    launchAtLogin: false,
+    launchAtLogin: true,
     startHidden: false,
   },
   demo: false,
