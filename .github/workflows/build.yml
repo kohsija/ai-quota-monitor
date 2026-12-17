@@ -1,10 +1,8 @@
 name: Build Windows
 
+# Releases are built locally on Windows (npm run dist) and uploaded with gh.
+# This workflow only runs when started by hand from the Actions tab.
 on:
-  push:
-    branches: [main]
-    tags: ['v*']
-  pull_request:
   workflow_dispatch:
 
 permissions:

@@ -75,10 +75,13 @@ npx electron-builder --win --x64 --publish never
 
 ## Release process
 
-1. Bump `version` in `package.json` (and `package-lock.json`), add a CHANGELOG entry.
-2. Push to `main`; Actions builds and uploads the exes as a workflow artifact.
-3. Create the tag/release `vX.Y.Z` (push the tag, or `gh release create vX.Y.Z --target <sha>`);
-   the tag build attaches `AI-Quota-Monitor-X.Y.Z-setup.exe` and `-portable.exe`.
+Releases are built on the developer's Windows PC, not on GitHub Actions.
+
+1. Bump `version` in `package.json` (and `package-lock.json`), add a CHANGELOG entry, push to `main`.
+2. On Windows: `npm ci`, `npm test`, `npm run prepare:native`, `npx electron-builder --win --x64 --publish never`.
+3. `gh release create vX.Y.Z dist/AI-Quota-Monitor-X.Y.Z-setup.exe dist/AI-Quota-Monitor-X.Y.Z-portable.exe --target <sha> --notes-file <changelog section>`.
+
+`.github/workflows/build.yml` still exists but only runs when started by hand (workflow_dispatch).
 
 ## Local diagnostics
 
