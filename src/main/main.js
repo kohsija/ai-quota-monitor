@@ -578,7 +578,7 @@ async function runScreenshots(dir) {
     fs.writeFileSync(path.join(dir, `${mode}-${theme}${extra ? '-' + extra : ''}.png`), img.toPNG());
   }
   if (process.env.AQM_SHOT_SETTINGS) {
-    for (const tab of ['accounts', 'display', 'appearance']) {
+    for (const tab of (process.env.AQM_SHOT_SETTINGS === '1' ? ['accounts', 'display', 'appearance'] : process.env.AQM_SHOT_SETTINGS.split(','))) {
       openSettings(tab);
       await wait(1500);
       const img = await settingsWin.webContents.capturePage();
