@@ -29,7 +29,7 @@ src/renderer/settings/    settings UI: 7 tabs, TH/EN
 src/shared/i18n.js        strings and duration formatting
 test/parse.test.js        12 unit tests
 scripts/prepare-native.js copies koffi win32_x64 binary to build/koffi
-.github/workflows/build.yml  Windows build on every push; release on tag v*
+.github/workflows/build.yml  manual-only Windows build (workflow_dispatch); releases are built locally
 ```
 
 ## Data sources
@@ -70,8 +70,8 @@ npx electron-builder --win --x64 --publish never
 
 - koffi's binary ships through `extraResources` (`build/koffi` → `resources/koffi`); `@koromix/*`
   is excluded from the asar; keep `node_modules/koffi/src/koffi/src/static.cjs`.
-- On Linux the portable target builds with wine64; the NSIS installer needs wine32, so the
-  installer is built by GitHub Actions (`windows-latest`).
+- Build on Windows (Node 20+; tested with Node 24.20 / npm 11.19). On Linux only the portable
+  target builds (wine64); the NSIS installer needs wine32.
 
 ## Release process
 
@@ -96,6 +96,23 @@ Releases are built on the developer's Windows PC, not on GitHub Actions.
 - Claude Desktop from the Microsoft Store (MSIX) keeps cookies where they cannot be imported,
   so Claude needs a one-time sign-in inside the widget.
 - Usage endpoints are undocumented; a provider change may need a parser update.
+
+## Development log
+
+Problems met during development and how they were solved, so they are not repeated.
+
+| Date | Problem | Resolution |
+|---|---|---|
+| 2026-12-16 | Free-plan 30-day ChatGPT window was labelled as a session window | `kindForMinutes`: ≤ 720 min = session, else weekly |
+| 2026-12-16 | Excluding koffi C sources also removed `static.cjs` → app failed to load koffi | Narrowed the exclusion to C sources only |
+| 2026-12-16 | NSIS installer could not be built in the Linux container (needs wine32) | Installer built on Windows instead |
+| 2026-12-16 | Claude Desktop is the Microsoft Store (MSIX) build: no cookie file to import; Claude Code creds only had `mcpOAuth` | One-time in-app Claude sign-in |
+| 2026-12-16 | App started from a sandboxed shell got a redirected `%APPDATA%` | Always launch via Explorer |
+| 2026-12-16 | Win+M shifted the widget ~98 px | DesktopGuard restores the last good position |
+| 2026-12-17 | Faint dark rectangle behind the widget (clipped CSS shadow) | 1.0.1: shadows removed, window = widget size |
+| 2026-12-17 | Snap left an 8 px gap from the screen edge | 1.0.2: flush snap + `snapGap` setting |
+| 2026-12-17 | Widget did not appear after Windows sign-in until the tray icon was clicked | Root cause on Koh-ROG: `startup.startHidden` was on (set off). 1.0.3 also adds a show fallback and re-reveals during the first 30 s |
+| 2026-12-17 | User prefers not to use GitHub Actions | Workflow made manual-only; releases built locally and uploaded with `gh release create` |
 
 ## History
 
