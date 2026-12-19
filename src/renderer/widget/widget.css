@@ -25,6 +25,7 @@ body.font-mono { font-family: "SF Mono", Menlo, "Cascadia Mono", "Consolas", "No
 .widget {
   position: relative;
   display: inline-block;
+  color: var(--fg); /* theme colours live on .widget, so set the text colour here (not only on body) */
   border-radius: var(--radius);
   background: linear-gradient(140deg, rgba(var(--bg1), var(--bga)), rgba(var(--bg2), var(--bga)));
   box-shadow: none;

@@ -15,6 +15,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
   - macOS fonts (San Francisco, Thonburi for Thai) and Mac wording in settings.
 - `npm run dist:mac` builds the Mac app (must run on a Mac).
 
+### Fixed
+- Widget text could render black (unreadable) on macOS: the text colour is now set on the widget itself
+  from the theme instead of relying on inheritance. Settings window uses dark native controls.
+
 ### Changed
 - The "Import from Claude Desktop" button is shown on Windows only.
 - koffi native files are packaged for Windows builds only.
