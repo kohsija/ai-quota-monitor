@@ -1,17 +1,26 @@
 'use strict';
-// Copies koffi's prebuilt Windows x64 binary to build/koffi so electron-builder
-// can ship it as an extra resource (works when building on Linux/macOS too).
+// Copies koffi's prebuilt native binaries to build/koffi/<triplet>/koffi.node so
+// electron-builder can ship them as extra resources (koffi looks for
+// <resources>/koffi/<triplet>/koffi.node). Works when building on any OS.
+//   node scripts/prepare-native.js            -> win32_x64 (default)
+//   node scripts/prepare-native.js darwin_arm64 darwin_x64
 const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
 
-const pkgDir = path.join(__dirname, '..', 'node_modules', '@koromix', 'koffi-win32-x64');
-if (!fs.existsSync(pkgDir)) {
-  const version = require('../node_modules/koffi/package.json').version;
-  console.log(`Fetching @koromix/koffi-win32-x64@${version} ...`);
-  execSync(`npm install --no-save --force @koromix/koffi-win32-x64@${version}`, { stdio: 'inherit', cwd: path.join(__dirname, '..') });
+const root = path.join(__dirname, '..');
+const version = require('../node_modules/koffi/package.json').version;
+const triplets = process.argv.slice(2).length ? process.argv.slice(2) : ['win32_x64'];
+
+for (const t of triplets) {
+  const pkg = `@koromix/koffi-${t.replace('_', '-')}`;
+  const pkgDir = path.join(root, 'node_modules', ...pkg.split('/'));
+  if (!fs.existsSync(path.join(pkgDir, t, 'koffi.node'))) {
+    console.log(`Fetching ${pkg}@${version} ...`);
+    execSync(`npm install --no-save --force --ignore-scripts ${pkg}@${version}`, { stdio: 'inherit', cwd: root });
+  }
+  const dest = path.join(root, 'build', 'koffi', t);
+  fs.mkdirSync(dest, { recursive: true });
+  fs.copyFileSync(path.join(pkgDir, t, 'koffi.node'), path.join(dest, 'koffi.node'));
+  console.log(`koffi.node staged in build/koffi/${t}`);
 }
-const dest = path.join(__dirname, '..', 'build', 'koffi', 'win32_x64');
-fs.mkdirSync(dest, { recursive: true });
-fs.copyFileSync(path.join(pkgDir, 'win32_x64', 'koffi.node'), path.join(dest, 'koffi.node'));
-console.log('koffi.node staged in build/koffi/win32_x64');

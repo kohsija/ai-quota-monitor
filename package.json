@@ -1,7 +1,7 @@
 {
   "name": "ai-quota-monitor",
   "productName": "AI Quota Monitor",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Floating always-on-top monitor for ChatGPT and Claude usage quotas",
   "main": "src/main/main.js",
   "author": "kohsija",
@@ -15,7 +15,8 @@
     "dist": "npm run prepare:native && electron-builder --win --x64",
     "dist:portable": "npm run prepare:native && electron-builder --win portable --x64",
     "dist:dir": "npm run prepare:native && electron-builder --win dir --x64",
-    "dist:mac": "electron-builder --mac --arm64 --x64"
+    "dist:mac": "npm run prepare:native:mac && electron-builder --mac --arm64 --x64",
+    "prepare:native:mac": "node scripts/prepare-native.js darwin_arm64 darwin_x64"
   },
   "dependencies": {
     "koffi": "3.5.0"
@@ -65,7 +66,7 @@
           "from": "build/koffi",
           "to": "koffi",
           "filter": [
-            "**/*"
+            "win32_*/**"
           ]
         }
       ]
@@ -115,7 +116,16 @@
       "extendInfo": {
         "LSUIElement": true,
         "NSHumanReadableCopyright": "MIT License"
-      }
+      },
+      "extraResources": [
+        {
+          "from": "build/koffi",
+          "to": "koffi",
+          "filter": [
+            "darwin_*/**"
+          ]
+        }
+      ]
     },
     "dmg": {
       "title": "AI Quota Monitor ${version}",

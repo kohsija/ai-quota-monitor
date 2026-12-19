@@ -90,7 +90,11 @@ Releases are built on the developer's Windows PC, not on GitHub Actions.
 - Same source as Windows; platform code is guarded by `process.platform` (`IS_MAC` in main.js).
 - Widget window uses `type: 'panel'` + `setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true })`;
   the Dock icon is hidden (`LSUIElement` + `app.dock.hide()`); tray uses `trayTemplate.png` (+ `@2x`).
-- koffi / DesktopGuard native code is Windows-only; on macOS the guard uses Electron APIs only.
+- `src/main/macos.js` (koffi → libobjc): sets NSWindow `collectionBehavior` |= Stationary | CanJoinAllSpaces |
+  FullScreenAuxiliary | IgnoresCycle and `hidesOnDeactivate = NO`, re-applied after every Electron
+  always-on-top / workspace call. Stationary is what keeps the widget in place on Show Desktop.
+- koffi binaries for macOS are staged with `npm run prepare:native:mac` (darwin_arm64 + darwin_x64) and shipped as
+  extra resources; `dist:mac` runs it automatically.
 - Claude Code credentials: macOS Keychain service `Claude Code-credentials`, read with
   `/usr/bin/security find-generic-password -w` (only if `~/.claude` exists; cached 5 min).
 - Build on a Mac: `npm ci && npm test && npm run dist:mac` → `dist/AI-Quota-Monitor-X.Y.Z-mac-{arm64,x64}.{dmg,zip}`.
@@ -127,12 +131,15 @@ Problems met during development and how they were solved, so they are not repeat
 | 2026-12-17 | Faint dark rectangle behind the widget (clipped CSS shadow) | 1.0.1: shadows removed, window = widget size |
 | 2026-12-17 | Snap left an 8 px gap from the screen edge | 1.0.2: flush snap + `snapGap` setting |
 | 2026-12-17 | Widget did not appear after Windows sign-in until the tray icon was clicked | Root cause on Koh-ROG: `startup.startHidden` was on (set off). 1.0.3 also adds a show fallback and re-reveals during the first 30 s |
+| 2026-12-19 | macOS: text black (theme colour only on body) | Set `color` on `.widget` |
+| 2026-12-19 | macOS: widget vanished on click-away and on Show Desktop | Native NSWindow Stationary + hidesOnDeactivate NO (1.1.1) |
 | 2026-12-17 | User prefers not to use GitHub Actions | Workflow made manual-only; releases built locally and uploaded with `gh release create` |
 
 ## History
 
 | Version | Date | Notes |
 |---|---|---|
+| 1.1.1 | 2026-12-19 | macOS: widget stays on Show Desktop / click-away; menu-bar click brings it back |
 | 1.1.0 | 2026-12-19 | macOS version (menu-bar app, floating panel, Keychain for Claude Code) |
 | 1.0.3 | 2026-12-17 | Reliable show after Windows sign-in; launch at start-up on by default |
 | 1.0.2 | 2026-12-17 | Snap flush to screen edge; configurable snap gap |

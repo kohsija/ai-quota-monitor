@@ -3,6 +3,19 @@
 All notable changes to AI Quota Monitor are recorded here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.1.1] - 2026-12-19
+
+### Fixed (macOS)
+- Widget no longer disappears when you click another app: the panel is set not to hide on deactivate.
+- "Show Desktop" (F11, trackpad spread, hot corner) and Mission Control no longer sweep the widget away:
+  the window is marked stationary (native NSWindow collection behaviour via koffi + Objective-C runtime).
+  Turning off "Stay visible on Show Desktop" restores the normal behaviour.
+- Easier to bring back: clicking the menu-bar icon shows the widget if it is hidden; otherwise it opens the menu
+  (right-click always opens the menu).
+
+### Changed
+- koffi native binaries are now packaged for macOS too (`npm run prepare:native:mac`).
+
 ## [1.1.0] - 2026-12-19
 
 ### Added
@@ -81,6 +94,7 @@ First public release.
 - Logs in `%APPDATA%\AI Quota Monitor\logs\main.log` and a secret-free `status.json` for diagnostics.
 - Windows installer (NSIS, per-user) and portable exe built by GitHub Actions.
 
+[1.1.1]: https://github.com/kohsija/ai-quota-monitor/releases/tag/v1.1.1
 [1.1.0]: https://github.com/kohsija/ai-quota-monitor/releases/tag/v1.1.0
 [1.0.3]: https://github.com/kohsija/ai-quota-monitor/releases/tag/v1.0.3
 [1.0.2]: https://github.com/kohsija/ai-quota-monitor/releases/tag/v1.0.2

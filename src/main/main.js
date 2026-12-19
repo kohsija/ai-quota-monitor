@@ -9,6 +9,7 @@ const { Store } = require('./store');
 const { History } = require('./history');
 const { AlertTracker } = require('./alerts');
 const { DesktopGuard } = require('./win32');
+const macos = require('./macos');
 const { demoSnapshots, demoHistory } = require('./demo');
 const claude = require('./providers/claude');
 const chatgpt = require('./providers/chatgpt');
@@ -287,6 +288,12 @@ function applyWidgetSettings() {
   widget.setAlwaysOnTop(w.alwaysOnTop, 'screen-saver');
   widget.setMovable(!w.lockPosition);
   widget.setIgnoreMouseEvents(w.clickThrough, { forward: true });
+  if (IS_MAC) {
+    // Electron's setAlwaysOnTop/setVisibleOnAllWorkspaces can reset the native collection behaviour,
+    // so (re)apply ours afterwards: stays put on Show Desktop / Mission Control, never hides on deactivate.
+    widget.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true, skipTransformProcessType: true });
+    macos.applyWidgetBehavior(widget, { stayOnShowDesktop: w.surviveShowDesktop });
+  }
 }
 
 /**
@@ -374,7 +381,17 @@ function createTray() {
   const img = nativeImage.createFromPath(path.join(ASSETS, process.platform === 'win32' ? 'tray.ico' : IS_MAC ? 'trayTemplate.png' : 'tray.png'));
   if (IS_MAC) img.setTemplateImage(true); // menu-bar icon follows light/dark menu bar
   tray = new Tray(img.isEmpty() ? nativeImage.createFromPath(path.join(ASSETS, 'icon.png')).resize({ width: 16, height: 16 }) : img);
-  tray.on('click', toggleWidget);
+  if (IS_MAC) {
+    // Menu-bar icon: click brings the widget back if it is hidden, otherwise opens the menu.
+    tray.on('click', () => {
+      if (!widgetVisible || !widget || widget.isDestroyed() || !widget.isVisible()) { showWidget(); return; }
+      revealWidget(null);
+      tray.popUpContextMenu(Menu.buildFromTemplate(menuTemplate()));
+    });
+    tray.on('right-click', () => tray.popUpContextMenu(Menu.buildFromTemplate(menuTemplate())));
+  } else {
+    tray.on('click', toggleWidget);
+  }
   tray.on('double-click', () => openSettings());
   updateTray();
 }
@@ -382,7 +399,7 @@ function createTray() {
 function updateTray() {
   if (!tray || tray.isDestroyed()) return;
   tray.setToolTip(trayTooltip());
-  tray.setContextMenu(Menu.buildFromTemplate(menuTemplate()));
+  if (!IS_MAC) tray.setContextMenu(Menu.buildFromTemplate(menuTemplate()));
 }
 
 // ---------------------------------------------------------------- settings window
