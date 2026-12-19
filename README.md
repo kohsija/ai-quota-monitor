@@ -13,6 +13,10 @@ A floating, always-on-top widget for **Windows and macOS** that shows your remai
 <img src="docs/screenshots/compact-sunset-h.png" height="120" alt="Compact mode">
 <img src="docs/screenshots/mini-midnight-h.png" height="34" alt="Mini mode">
 </p>
+<p>
+<img src="docs/screenshots/settings-accounts.png" width="420" alt="Settings: accounts">
+<img src="docs/screenshots/settings-behavior.png" width="420" alt="Settings: behaviour">
+</p>
 
 ## ความสามารถ / Features
 
