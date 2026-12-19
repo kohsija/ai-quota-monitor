@@ -2,13 +2,13 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { background: transparent; overflow: hidden; user-select: none; -webkit-user-select: none; }
 body {
-  font-family: "Segoe UI Variable Text", "Segoe UI", "Noto Sans Thai UI", "Leelawadee UI", system-ui, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", "Noto Sans Thai UI", "Leelawadee UI", "Thonburi", system-ui, sans-serif;
   font-size: 13px;
   color: var(--fg);
   -webkit-font-smoothing: antialiased;
 }
-body.font-rounded { font-family: "Segoe UI Variable Display", "Nunito", "Noto Sans Thai UI", "Leelawadee UI", system-ui, sans-serif; }
-body.font-mono { font-family: "Cascadia Mono", "Consolas", "Noto Sans Mono", "Leelawadee UI", monospace; }
+body.font-rounded { font-family: "SF Pro Rounded", "Segoe UI Variable Display", "Nunito", "Noto Sans Thai UI", "Leelawadee UI", "Thonburi", system-ui, sans-serif; }
+body.font-mono { font-family: "SF Mono", Menlo, "Cascadia Mono", "Consolas", "Noto Sans Mono", "Leelawadee UI", monospace; }
 #stage { display: inline-block; padding: 0; }
 .num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
 

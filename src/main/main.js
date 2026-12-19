@@ -31,6 +31,7 @@ if (!app.requestSingleInstanceLock()) {
   process.exit(0);
 }
 app.setAppUserModelId('com.aiquotamonitor.app');
+const IS_MAC = process.platform === 'darwin';
 app.commandLine.appendSwitch('disable-features', 'CalculateNativeWinOcclusion');
 if (process.env.AQM_NO_SANDBOX) app.commandLine.appendSwitch('no-sandbox');
 
@@ -182,6 +183,8 @@ function createWidget() {
   widget = new BrowserWindow({
     ...size, ...pos,
     frame: false, transparent: true, backgroundColor: '#00000000', hasShadow: false,
+    // macOS: a non-activating panel floats above other apps (and full-screen spaces) like a widget.
+    ...(IS_MAC ? { type: 'panel', roundedCorners: false } : {}),
     resizable: false, maximizable: false, minimizable: true, fullscreenable: false,
     skipTaskbar: true, alwaysOnTop: s.widget.alwaysOnTop, show: false, focusable: true,
     title: 'AI Quota Monitor', icon: path.join(ASSETS, 'icon.png'),
@@ -192,7 +195,7 @@ function createWidget() {
   });
   widget.setMenu(null);
   if (s.widget.alwaysOnTop) widget.setAlwaysOnTop(true, 'screen-saver');
-  widget.setVisibleOnAllWorkspaces(true, { skipTransformProcessType: true });
+  widget.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: IS_MAC, skipTransformProcessType: true });
   widget.loadFile(path.join(RENDERER, 'widget', 'index.html'));
   widget.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   widget.webContents.on('will-navigate', (e) => e.preventDefault());
@@ -368,7 +371,8 @@ function trayTooltip() {
 }
 
 function createTray() {
-  const img = nativeImage.createFromPath(path.join(ASSETS, process.platform === 'win32' ? 'tray.ico' : 'tray.png'));
+  const img = nativeImage.createFromPath(path.join(ASSETS, process.platform === 'win32' ? 'tray.ico' : IS_MAC ? 'trayTemplate.png' : 'tray.png'));
+  if (IS_MAC) img.setTemplateImage(true); // menu-bar icon follows light/dark menu bar
   tray = new Tray(img.isEmpty() ? nativeImage.createFromPath(path.join(ASSETS, 'icon.png')).resize({ width: 16, height: 16 }) : img);
   tray.on('click', toggleWidget);
   tray.on('double-click', () => openSettings());
@@ -410,7 +414,7 @@ function safeOpenExternal(url) {
 
 // ---------------------------------------------------------------- auth
 async function authStatus() {
-  const [cw, gw] = await Promise.all([claude.hasWebSession(), chatgpt.hasWebSession()]);
+  const [cw, gw] = await Promise.all([claude.hasWebSession(), chatgpt.hasWebSession(), claude.refreshMacKeychain()]);
   const cc = claude.readClaudeCodeToken();
   const cx = chatgpt.readCodexAuth();
   return {
@@ -491,7 +495,8 @@ function applyLoginItem() {
   if (!app.isPackaged) return; // never register the dev electron.exe
   const exe = process.env.PORTABLE_EXECUTABLE_FILE || process.execPath;
   try {
-    app.setLoginItemSettings({ openAtLogin: S().startup.launchAtLogin, path: exe, args: [] });
+    if (IS_MAC) app.setLoginItemSettings({ openAtLogin: S().startup.launchAtLogin });
+    else app.setLoginItemSettings({ openAtLogin: S().startup.launchAtLogin, path: exe, args: [] });
   } catch (err) { console.warn('login item', err); }
 }
 
@@ -552,6 +557,15 @@ if (process.env.AQM_USER_DATA) app.setPath('userData', process.env.AQM_USER_DATA
 app.whenReady().then(async () => {
   require('./logger').installLogger(app.getPath('userData'));
   console.info(`AI Quota Monitor ${app.getVersion()} starting (electron ${process.versions.electron}, ${process.platform} ${require('os').release()})`);
+  if (IS_MAC) {
+    // Menu-bar app: no Dock icon. Keep an app menu so Cmd+C / Cmd+V / Cmd+Q work in text fields.
+    if (app.dock) app.dock.hide();
+    Menu.setApplicationMenu(Menu.buildFromTemplate([
+      { role: 'appMenu', submenu: [{ role: 'about' }, { type: 'separator' }, { role: 'hide' }, { role: 'quit' }] },
+      { role: 'editMenu' },
+      { role: 'windowMenu' },
+    ]));
+  }
   store = new Store(app.getPath('userData'));
   history = new History(app.getPath('userData'));
   registerIpc();

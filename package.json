@@ -1,7 +1,7 @@
 {
   "name": "ai-quota-monitor",
   "productName": "AI Quota Monitor",
-  "version": "1.0.3",
+  "version": "1.1.0",
   "description": "Floating always-on-top monitor for ChatGPT and Claude usage quotas",
   "main": "src/main/main.js",
   "author": "kohsija",
@@ -14,7 +14,8 @@
     "prepare:native": "node scripts/prepare-native.js",
     "dist": "npm run prepare:native && electron-builder --win --x64",
     "dist:portable": "npm run prepare:native && electron-builder --win portable --x64",
-    "dist:dir": "npm run prepare:native && electron-builder --win dir --x64"
+    "dist:dir": "npm run prepare:native && electron-builder --win dir --x64",
+    "dist:mac": "electron-builder --mac --arm64 --x64"
   },
   "dependencies": {
     "koffi": "3.5.0"
@@ -58,7 +59,16 @@
         }
       ],
       "artifactName": "AI-Quota-Monitor-${version}-${arch}-${target}.${ext}",
-      "requestedExecutionLevel": "asInvoker"
+      "requestedExecutionLevel": "asInvoker",
+      "extraResources": [
+        {
+          "from": "build/koffi",
+          "to": "koffi",
+          "filter": [
+            "**/*"
+          ]
+        }
+      ]
     },
     "portable": {
       "artifactName": "AI-Quota-Monitor-${version}-portable.exe"
@@ -79,15 +89,38 @@
       "th"
     ],
     "compression": "maximum",
-    "extraResources": [
-      {
-        "from": "build/koffi",
-        "to": "koffi",
-        "filter": [
-          "**/*"
-        ]
+    "mac": {
+      "icon": "build/icon-mac.png",
+      "category": "public.app-category.productivity",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "AI-Quota-Monitor-${version}-mac-${arch}.${ext}",
+      "identity": null,
+      "hardenedRuntime": false,
+      "darkModeSupport": true,
+      "extendInfo": {
+        "LSUIElement": true,
+        "NSHumanReadableCopyright": "MIT License"
       }
-    ]
+    },
+    "dmg": {
+      "title": "AI Quota Monitor ${version}",
+      "artifactName": "AI-Quota-Monitor-${version}-mac-${arch}.dmg"
+    }
   },
   "repository": {
     "type": "git",

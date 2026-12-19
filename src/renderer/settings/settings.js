@@ -75,7 +75,16 @@
   let st = null;
   let lang = 'th';
   let auth = null;
-  const tx = (k) => (L[lang] && L[lang][k]) || L.en[k] || k;
+  const MAC_WORDS = [
+    [/Win\+D \/ Win\+M/g, 'Show Desktop / Mission Control'], [/เมื่อเข้า Windows/g, 'เมื่อเข้า macOS'], [/with Windows/g, 'at login'],
+    [/ใน tray/g, 'บนแถบเมนู'], [/\(tray only\)/g, '(menu bar only)'], [/the tray icon/g, 'the menu-bar icon'],
+  ];
+  const txRaw = (k) => (L[lang] && L[lang][k]) || L.en[k] || k;
+  const tx = (k) => {
+    let v = txRaw(k);
+    if (st && st.platform === 'darwin' && typeof v === 'string') for (const [re, to] of MAC_WORDS) v = v.replace(re, to);
+    return v;
+  };
   const tt = (k, v) => I18N.t(lang, k, v);
 
   // -------------------------------------------------------------- utils
@@ -236,7 +245,7 @@
         ${id === 'chatgpt' ? `<label class="tg"><input type="checkbox" data-feat ${s.sources.chatgptFeatureLimits ? 'checked' : ''}/><span>${esc(tx('featLimits'))}</span></label><small>${esc(tx('codexNote'))}</small>` : ''}
         <div class="row" style="margin-top:0">
           <button class="btn primary" data-login="${id}">${esc(tx('signIn'))}</button>
-          ${id === 'claude' ? `<button class="btn" data-import>${esc(tx('importDesktop'))}</button>` : ''}
+          ${id === 'claude' && (!st.platform || st.platform === 'win32') ? `<button class="btn" data-import>${esc(tx('importDesktop'))}</button>` : ''}
           ${a.web ? `<button class="btn danger" data-logout="${id}">${esc(tx('signOut'))}</button>` : ''}
         </div>
         <small>${esc(tx('googleNote'))}</small>

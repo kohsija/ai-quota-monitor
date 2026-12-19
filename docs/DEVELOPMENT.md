@@ -83,6 +83,19 @@ Releases are built on the developer's Windows PC, not on GitHub Actions.
 
 `.github/workflows/build.yml` still exists but only runs when started by hand (workflow_dispatch).
 
+## macOS
+
+- Same source as Windows; platform code is guarded by `process.platform` (`IS_MAC` in main.js).
+- Widget window uses `type: 'panel'` + `setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true })`;
+  the Dock icon is hidden (`LSUIElement` + `app.dock.hide()`); tray uses `trayTemplate.png` (+ `@2x`).
+- koffi / DesktopGuard native code is Windows-only; on macOS the guard uses Electron APIs only.
+- Claude Code credentials: macOS Keychain service `Claude Code-credentials`, read with
+  `/usr/bin/security find-generic-password -w` (only if `~/.claude` exists; cached 5 min).
+- Build on a Mac: `npm ci && npm test && npm run dist:mac` → `dist/AI-Quota-Monitor-X.Y.Z-mac-{arm64,x64}.{dmg,zip}`.
+  The app is not signed/notarized: first launch needs right-click → Open (or
+  `xattr -dr com.apple.quarantine "/Applications/AI Quota Monitor.app"`).
+- Logs: `~/Library/Application Support/AI Quota Monitor/logs/main.log`.
+
 ## Local diagnostics
 
 - Logs: `%APPDATA%\AI Quota Monitor\logs\main.log` (`[guard] re-show #n (reason)` lines show Win+D handling).
@@ -118,6 +131,7 @@ Problems met during development and how they were solved, so they are not repeat
 
 | Version | Date | Notes |
 |---|---|---|
+| 1.1.0 | 2026-12-19 | macOS version (menu-bar app, floating panel, Keychain for Claude Code) |
 | 1.0.3 | 2026-12-17 | Reliable show after Windows sign-in; launch at start-up on by default |
 | 1.0.2 | 2026-12-17 | Snap flush to screen edge; configurable snap gap |
 | 1.0.1 | 2026-12-17 | Removed clipped shadow (faint rectangle) around the widget |

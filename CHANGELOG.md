@@ -3,6 +3,22 @@
 All notable changes to AI Quota Monitor are recorded here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-19
+
+### Added
+- **macOS version** (Apple Silicon and Intel, `.dmg` and `.zip`) from the same source code:
+  - Menu-bar app (template icon that follows light/dark menu bar), no Dock icon.
+  - Widget is a non-activating floating panel, visible on every Space and over full-screen apps.
+  - Claude Code sign-in is read (read-only) from the macOS Keychain item "Claude Code-credentials";
+    macOS asks once for permission. Codex CLI (`~/.codex/auth.json`) works as on Windows.
+  - Start at login via macOS login items; Edit menu so copy/paste works in settings fields.
+  - macOS fonts (San Francisco, Thonburi for Thai) and Mac wording in settings.
+- `npm run dist:mac` builds the Mac app (must run on a Mac).
+
+### Changed
+- The "Import from Claude Desktop" button is shown on Windows only.
+- koffi native files are packaged for Windows builds only.
+
 ## [1.0.3] - 2026-12-17
 
 ### Fixed
@@ -61,6 +77,7 @@ First public release.
 - Logs in `%APPDATA%\AI Quota Monitor\logs\main.log` and a secret-free `status.json` for diagnostics.
 - Windows installer (NSIS, per-user) and portable exe built by GitHub Actions.
 
+[1.1.0]: https://github.com/kohsija/ai-quota-monitor/releases/tag/v1.1.0
 [1.0.3]: https://github.com/kohsija/ai-quota-monitor/releases/tag/v1.0.3
 [1.0.2]: https://github.com/kohsija/ai-quota-monitor/releases/tag/v1.0.2
 [1.0.1]: https://github.com/kohsija/ai-quota-monitor/releases/tag/v1.0.1

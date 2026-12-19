@@ -32,12 +32,22 @@ A floating, always-on-top Windows widget that shows your remaining **ChatGPT** a
 
 ## ติดตั้ง / Install
 
-ดาวน์โหลดจาก [Releases](../../releases) หรือ Actions artifacts:
+ดาวน์โหลดจาก [Releases](../../releases)
+
+**Windows**
 
 - `AI-Quota-Monitor-x.y.z-setup.exe` — ตัวติดตั้ง (ไม่ต้องใช้สิทธิ์ admin, เปิดเร็วที่สุด) **แนะนำ**
 - `AI-Quota-Monitor-x.y.z-portable.exe` — ไฟล์เดียว ไม่ต้องติดตั้ง (เปิดช้ากว่าเล็กน้อยเพราะต้องแตกไฟล์ทุกครั้ง)
 
 > Windows SmartScreen อาจเตือนเพราะไฟล์ยังไม่ได้ code-sign ให้กด **More info → Run anyway**
+
+**macOS** (ตั้งแต่ 1.1.0)
+
+- `AI-Quota-Monitor-x.y.z-mac-arm64.dmg` — Mac ชิป Apple (M1/M2/M3/M4)
+- `AI-Quota-Monitor-x.y.z-mac-x64.dmg` — Mac ชิป Intel
+
+เปิด .dmg แล้วลากไปที่ Applications ครั้งแรกให้คลิกขวาที่แอป → **Open** (แอปยังไม่ได้ sign กับ Apple)
+โปรแกรมอยู่บนแถบเมนูด้านบน ไม่มีไอคอนใน Dock / Lives in the menu bar, no Dock icon.
 
 ## เชื่อมบัญชี / Connecting accounts
 
