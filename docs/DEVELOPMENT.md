@@ -1,6 +1,6 @@
 # Development notes
 
-Working notes for maintaining AI Quota Monitor. User-facing docs are in the [README](../README.md);
+Working notes for maintaining AI Quota Monitor (Windows and macOS, one code base). User-facing docs are in the [README](../README.md);
 release history is in the [CHANGELOG](../CHANGELOG.md).
 
 ## Stack
@@ -80,6 +80,8 @@ Releases are built on the developer's Windows PC, not on GitHub Actions.
 1. Bump `version` in `package.json` (and `package-lock.json`), add a CHANGELOG entry, push to `main`.
 2. On Windows: `npm ci`, `npm test`, `npm run prepare:native`, `npx electron-builder --win --x64 --publish never`.
 3. `gh release create vX.Y.Z dist/AI-Quota-Monitor-X.Y.Z-setup.exe dist/AI-Quota-Monitor-X.Y.Z-portable.exe --target <sha> --notes-file <changelog section>`.
+4. On a Mac: `npm ci`, `npm test`, `npm run dist:mac`, then
+   `gh release upload vX.Y.Z dist/AI-Quota-Monitor-X.Y.Z-mac-*.dmg dist/AI-Quota-Monitor-X.Y.Z-mac-*.zip`.
 
 `.github/workflows/build.yml` still exists but only runs when started by hand (workflow_dispatch).
 

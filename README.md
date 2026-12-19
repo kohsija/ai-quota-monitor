@@ -1,8 +1,8 @@
 # AI Quota Monitor
 
-วิดเจ็ตลอยบนจอสำหรับ Windows ที่แสดง **โควต้าคงเหลือของ ChatGPT และ Claude** แบบเรียลไทม์ อยู่บนสุดเสมอ และ **ไม่หายเมื่อกด Show desktop (Win+D / Win+M)**
+วิดเจ็ตลอยบนจอสำหรับ **Windows และ macOS** ที่แสดง **โควต้าคงเหลือของ ChatGPT และ Claude** แบบเรียลไทม์ อยู่บนสุดเสมอ และ **ไม่หายเมื่อกด Show desktop (Win+D / Win+M)**
 
-A floating, always-on-top Windows widget that shows your remaining **ChatGPT** and **Claude** usage quotas in real time, and stays visible through **Win+D / Win+M**.
+A floating, always-on-top widget for **Windows and macOS** that shows your remaining **ChatGPT** and **Claude** usage quotas in real time, and stays visible through **Win+D / Win+M** on Windows and on every Space / full-screen app on macOS.
 
 <p>
 <img src="docs/screenshots/detailed-midnight.png" height="420" alt="Detailed mode">
@@ -23,16 +23,17 @@ A floating, always-on-top Windows widget that shows your remaining **ChatGPT** a
 | **ข้อมูลครบ** | Claude: Session 5 ชม., Weekly, Opus/Sonnet weekly, Extra usage, สัดส่วนการใช้รายสัปดาห์ · ChatGPT: 5 ชม., Weekly, โควต้ารายโมเดล, Credits, โควต้าฟีเจอร์ (Deep research, Agent ฯลฯ) |
 | **Pace marker** | ขีดบอกว่าควรใช้ไปเท่าไรถ้าใช้สม่ำเสมอ — รู้ทันทีว่าใช้เร็วเกินไปหรือไม่ |
 | **นับถอยหลังรีเซ็ต** | ทุกวินาที พร้อมเวลารีเซ็ตจริง |
-| **ลอยบนจอเสมอ** | Always-on-top, ไม่หายเมื่อ Win+D / Win+M, ซ่อนอัตโนมัติเมื่อเล่นเกม/ดูวิดีโอเต็มจอ (เลือกได้) |
+| **ลอยบนจอเสมอ** | Always-on-top (ปิด/เปิดได้ด้วยปุ่มหมุด) · Windows: ไม่หายเมื่อ Win+D / Win+M, ซ่อนอัตโนมัติเมื่อเล่นเกม/ดูวิดีโอเต็มจอ (เลือกได้) · macOS: ลอยบนทุก Space และเหนือแอปเต็มจอ |
+| **Windows + macOS** | โค้ดชุดเดียว · Windows: ตัวติดตั้ง / portable · macOS: .dmg (Apple Silicon และ Intel) เป็นแอปบนแถบเมนู ไม่มีไอคอนใน Dock |
 | **ปรับแต่งได้** | ขนาด (Ctrl+ล้อเมาส์), ความโปร่งใส, ความโค้งมุม, ฟอนต์, แนวตั้ง/แนวนอน, แสดง % ที่เหลือหรือที่ใช้, ล็อกตำแหน่ง, คลิกทะลุ, ดูดติดขอบจอ |
-| **แจ้งเตือน** | Windows notification เมื่อโควต้าต่ำกว่าเกณฑ์ (ค่าเริ่มต้น 25% และ 10%) และเมื่อโควต้ารีเซ็ต |
+| **แจ้งเตือน** | การแจ้งเตือนของระบบ (Windows / macOS) เมื่อโควต้าต่ำกว่าเกณฑ์ (ค่าเริ่มต้น 25% และ 10%) และเมื่อโควต้ารีเซ็ต |
 | **ปุ่มลัดทั้งระบบ** | Ctrl+Alt+Q แสดง/ซ่อน · Ctrl+Alt+L คลิกทะลุ · Ctrl+Alt+M เปลี่ยนโหมด · Ctrl+Alt+R รีเฟรช (ตั้งใหม่ได้) |
 | **ภาษา** | ไทย / English |
 | **เบา เร็ว** | ไม่มีหน้าเว็บค้างไว้ในพื้นหลัง ดึงข้อมูลด้วย JSON API โดยตรงทุก 2 นาที (ปรับได้ 30 วิ–1 ชม.) พร้อม back-off อัตโนมัติ |
 
 ## ติดตั้ง / Install
 
-ดาวน์โหลดจาก [Releases](../../releases)
+ดาวน์โหลดจาก [Releases](../../releases) (เวอร์ชันล่าสุด: [releases/latest](../../releases/latest))
 
 **Windows**
 
@@ -51,12 +52,12 @@ A floating, always-on-top Windows widget that shows your remaining **ChatGPT** a
 
 ## เชื่อมบัญชี / Connecting accounts
 
-เปิด **Settings → บัญชีและแหล่งข้อมูล** (คลิกขวาที่วิดเจ็ต หรือไอคอนใน tray)
+เปิด **Settings → บัญชีและแหล่งข้อมูล** (คลิกขวาที่วิดเจ็ต หรือไอคอนใน tray / แถบเมนูของ Mac)
 
 | บริการ | วิธี (เลือกอัตโนมัติตามที่มี) |
 |---|---|
-| **ChatGPT** | 1) **Codex CLI** — ถ้าเคย `codex login` ไว้ (`%USERPROFILE%\.codex\auth.json`) จะใช้ได้ทันทีโดยไม่ต้องล็อกอินซ้ำ · 2) ปุ่ม **เข้าสู่ระบบ** ในโปรแกรม (chatgpt.com) · 3) วาง Cookie เอง |
-| **Claude** | 1) ปุ่ม **เข้าสู่ระบบ** ในโปรแกรม (claude.ai) · 2) **นำเข้าจากแอป Claude Desktop** (ต้องปิด Claude Desktop ชั่วคราวระหว่างนำเข้า) · 3) **Claude Code** (`%USERPROFILE%\.claude\.credentials.json`) · 4) วาง `sessionKey` เอง |
+| **ChatGPT** | 1) **Codex CLI** — ถ้าเคย `codex login` ไว้ (`%USERPROFILE%\.codex\auth.json` / `~/.codex/auth.json`) จะใช้ได้ทันทีโดยไม่ต้องล็อกอินซ้ำ · 2) ปุ่ม **เข้าสู่ระบบ** ในโปรแกรม (chatgpt.com) · 3) วาง Cookie เอง |
+| **Claude** | 1) ปุ่ม **เข้าสู่ระบบ** ในโปรแกรม (claude.ai) · 2) **นำเข้าจากแอป Claude Desktop** (Windows เท่านั้น, ต้องปิด Claude Desktop ชั่วคราวระหว่างนำเข้า) · 3) **Claude Code** (Windows: `%USERPROFILE%\.claude\.credentials.json` · macOS: Keychain รายการ "Claude Code-credentials" ระบบจะถามอนุญาตครั้งแรก) · 4) วาง `sessionKey` เอง |
 
 ถ้า Google ไม่ยอมให้ล็อกอินในหน้าต่างของโปรแกรม ให้ใช้การล็อกอินด้วยอีเมล หรือวิธีนำเข้า/วางคุกกี้แทน
 
@@ -73,7 +74,7 @@ A floating, always-on-top Windows widget that shows your remaining **ChatGPT** a
 
 ## ความเป็นส่วนตัว / Privacy
 
-- ข้อมูลล็อกอินเก็บใน session ส่วนตัวของโปรแกรมในเครื่อง (`%APPDATA%\AI Quota Monitor`) เท่านั้น
+- ข้อมูลล็อกอินเก็บใน session ส่วนตัวของโปรแกรมในเครื่องเท่านั้น (Windows: `%APPDATA%\AI Quota Monitor` · macOS: `~/Library/Application Support/AI Quota Monitor`)
 - เชื่อมต่อเฉพาะ `claude.ai`, `chatgpt.com`, `api.anthropic.com` ไม่มี telemetry
 - โทเคนของ Codex/Claude Code ถูก **อ่านอย่างเดียว** ไม่มีการ refresh หรือเขียนทับไฟล์ของเครื่องมือเหล่านั้น
 - Log (`logs\main.log`) และ `status.json` ไม่มีโทเคนหรือคุกกี้
@@ -82,7 +83,8 @@ A floating, always-on-top Windows widget that shows your remaining **ChatGPT** a
 
 - **ลาก** ที่ใดก็ได้บนวิดเจ็ตเพื่อย้าย · **ดับเบิลคลิก** เปลี่ยนโหมด · **คลิกขวา** เมนู · **Ctrl + ล้อเมาส์** ปรับขนาด
 - ชี้เมาส์ที่วิดเจ็ตเพื่อเห็นปุ่ม รีเฟรช / โหมด / ตั้งค่า / ซ่อน
-- ไอคอนใน system tray: คลิก = แสดง/ซ่อน, ดับเบิลคลิก = ตั้งค่า, tooltip แสดง % คงเหลือ
+- Windows: ไอคอนใน system tray: คลิก = แสดง/ซ่อน, ดับเบิลคลิก = ตั้งค่า, tooltip แสดง % คงเหลือ
+- macOS: ไอคอนบนแถบเมนูด้านบน: คลิกเพื่อเปิดเมนู (แสดง/ซ่อน, ตั้งค่า, ออก)
 
 ## Troubleshooting
 
@@ -92,7 +94,9 @@ A floating, always-on-top Windows widget that shows your remaining **ChatGPT** a
 | Claude ขึ้น Cloudflare | เปิดหน้าต่างเข้าสู่ระบบหนึ่งครั้งให้ผ่านการตรวจ แล้วปิด |
 | นำเข้าจาก Claude Desktop ไม่ได้ (locked) | ปิด Claude Desktop จาก tray → Quit แล้วกดนำเข้าอีกครั้ง |
 | ปุ่มลัดไม่ทำงาน | ชนกับโปรแกรมอื่น ตั้งใหม่ในแท็บ ปุ่มลัด |
-| อยากดู log | `%APPDATA%\AI Quota Monitor\logs\main.log` และ `status.json` |
+| อยากดู log | Windows: `%APPDATA%\AI Quota Monitor\logs\main.log` · macOS: `~/Library/Application Support/AI Quota Monitor/logs/main.log` และ `status.json` |
+| macOS แจ้งว่าเปิดแอปไม่ได้ (ไม่ทราบผู้พัฒนา) | คลิกขวาที่แอป → Open หรือรัน `xattr -dr com.apple.quarantine "/Applications/AI Quota Monitor.app"` |
+| macOS ถามสิทธิ์ Keychain "Claude Code-credentials" | กด Always Allow เพื่อให้อ่านการล็อกอินของ Claude Code ได้ (อ่านอย่างเดียว) |
 
 ## พัฒนา / Development
 
@@ -102,17 +106,17 @@ See [CHANGELOG.md](CHANGELOG.md) for release history and [docs/DEVELOPMENT.md](d
 npm install
 npm test            # unit tests (parsers, settings, alerts, i18n)
 npm start           # run
-npm run dist        # build setup.exe + portable.exe (Windows; on Linux needs wine for NSIS)
-npm run dist:portable
+npm run dist        # Windows: setup.exe + portable.exe (run on Windows)
+npm run dist:mac    # macOS: .dmg + .zip for arm64 and x64 (run on a Mac)
 ```
 
-GitHub Actions (`.github/workflows/build.yml`) builds the installer and portable exe on `windows-latest` for every push; pushing a tag `v*` publishes a Release.
+Releases are built locally on Windows and on a Mac and uploaded to the same GitHub Release with `gh release upload` (see docs/DEVELOPMENT.md). The GitHub Actions workflow only runs when started by hand.
 
 ### Architecture
 
 ```
 src/main/main.js            app lifecycle, widget/settings/login windows, tray, IPC, scheduler, alerts
-src/main/win32.js           koffi FFI: Win+D/Win+M survival watchdog, topmost, tool-window, fullscreen detection
+src/main/win32.js           koffi FFI (Windows only): Win+D/Win+M survival watchdog, topmost, tool-window, fullscreen detection
 src/main/providers/*.js     claude / chatgpt fetchers, Cloudflare-safe HTTP, Claude Desktop cookie import, parsers
 src/main/store.js           validated JSON settings (atomic writes)
 src/main/history.js         8-day usage history for graph mode
@@ -121,7 +125,7 @@ src/renderer/widget/        widget UI (5 modes, 6 themes, auto-sizing)
 src/renderer/settings/      settings UI (7 tabs, TH/EN)
 ```
 
-Stack: Electron 45 · koffi 3 (Win32 FFI, no native compile) · electron-builder.
+Stack: Electron 45 · koffi 3 (Win32 FFI, Windows only, no native compile) · electron-builder (NSIS, portable, dmg, zip).
 
 ## License
 
