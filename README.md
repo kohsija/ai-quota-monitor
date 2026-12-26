@@ -32,7 +32,7 @@ A floating, always-on-top widget for **Windows and macOS** that shows your remai
 | **ปรับแต่งได้** | ขนาด (Ctrl+ล้อเมาส์), ความโปร่งใส, ความโค้งมุม, ฟอนต์, แนวตั้ง/แนวนอน, แสดง % ที่เหลือหรือที่ใช้, ล็อกตำแหน่ง, คลิกทะลุ, ดูดติดขอบจอ |
 | **แจ้งเตือน** | การแจ้งเตือนของระบบ (Windows / macOS) เมื่อโควต้าต่ำกว่าเกณฑ์ (ค่าเริ่มต้น 25% และ 10%) และเมื่อโควต้ารีเซ็ต |
 | **ปุ่มลัดทั้งระบบ** | Ctrl+Alt+Q แสดง/ซ่อน · Ctrl+Alt+L คลิกทะลุ · Ctrl+Alt+M เปลี่ยนโหมด · Ctrl+Alt+R รีเฟรช (ตั้งใหม่ได้) |
-| **ภาษา** | ไทย / English |
+| **ภาษา / Language** | ไทย / English · right-click the widget (or the tray / menu-bar icon) → **ภาษา / Language**, or use the switch at the bottom left of Settings. Applies immediately, no restart. |
 | **เบา เร็ว** | ไม่มีหน้าเว็บค้างไว้ในพื้นหลัง ดึงข้อมูลด้วย JSON API โดยตรงทุก 2 นาที (ปรับได้ 30 วิ–1 ชม.) พร้อม back-off อัตโนมัติ |
 
 ## ติดตั้ง / Install

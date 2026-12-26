@@ -28,7 +28,7 @@
 
   function statusDot(sn) {
     const c = sn.status === 'ok' ? (sn.stale ? 'auth' : 'ok') : sn.status === 'auth' ? 'auth' : sn.status === 'error' ? 'err' : 'loading';
-    const title = sn.error ? esc(sn.error) : sn.status === 'ok' ? `${t('updated')} ${ago(sn.updatedAt, lang)}` : t('loading');
+    const title = sn.error ? esc(sn.error) : sn.status === 'ok' ? `${t('updated')} ${ago(sn.updatedAt, lang)}` : t(sn.status === 'auth' ? 'notSignedIn' : 'loading');
     return `<span class="dot ${c}" title="${title}"></span>`;
   }
 
@@ -156,11 +156,12 @@
       const { session, weekly } = primaryWindows(sn);
       const main = session || weekly;
       const inner = session && weekly ? weekly : null;
+      const caption = `${main ? I18N.windowTitle(lang, main) : ''} ${unit()}`.toUpperCase();
       const svg = `<svg class="ring" viewBox="0 0 100 100">
         ${arc(44, 8, shown(main), main ? lvClass(main) : 'lv-na')}
         ${inner ? `<g style="--accent: color-mix(in srgb, ${p.accent} 60%, #ffffff)">${arc(32.5, 6.5, shown(inner), lvClass(inner))}</g>` : ''}
         <text class="c1 num" x="50" y="${inner ? 53 : 55}" text-anchor="middle">${main ? fmtPct(shown(main)) : '—'}</text>
-        <text class="c2" x="50" y="${inner ? 64 : 67}" text-anchor="middle">${esc((main ? I18N.windowTitle(lang, main) : '') + ' ' + unit()).toUpperCase()}</text>
+        <text class="c2${inner && caption.length > 10 ? ' long' : ''}" x="50" y="${inner ? 64 : 67}" text-anchor="middle">${esc(caption)}</text>
       </svg>`;
       const legend = [session, weekly].filter(Boolean).map((w, i) =>
         `<span><i style="background:${i === 0 ? p.accent : `color-mix(in srgb, ${p.accent} 60%, #fff)`}"></i>${esc(I18N.windowTitle(lang, w))} <b class="num">${fmtPct(shown(w))}</b></span>`).join('');
@@ -222,7 +223,7 @@
       }
     });
     const grid = [0, 50, 100].map((v) => `<line class="grid" x1="${X0}" x2="${X1}" y1="${y(v)}" y2="${y(v)}"/><text class="axis" x="${X0 - 4}" y="${y(v) + 3}" text-anchor="end">${v}</text>`).join('');
-    const xl = [[from, `-${hours}h`], [from + (now - from) / 2, `-${Math.round(hours / 2)}h`], [now, lang === 'th' ? 'ตอนนี้' : 'now']]
+    const xl = [[from, `-${hours}h`], [from + (now - from) / 2, `-${Math.round(hours / 2)}h`], [now, t('now')]]
       .map(([tm, l], i) => `<text class="axis" x="${x(tm)}" y="${Y1 + 12}" text-anchor="${i === 0 ? 'start' : i === 2 ? 'end' : 'middle'}">${l}</text>`).join('');
     return `<svg class="chart" viewBox="0 0 320 98" preserveAspectRatio="none">
       <defs><linearGradient id="${gid}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${p.accent}" stop-opacity=".38"/><stop offset="1" stop-color="${p.accent}" stop-opacity="0"/></linearGradient></defs>
@@ -266,11 +267,14 @@
 
     const pin = document.getElementById('pinBtn');
     pin.classList.toggle('on', ws.alwaysOnTop);
-    pin.title = (lang === 'th' ? 'อยู่บนสุดเสมอ: ' : 'Always on top: ') + (ws.alwaysOnTop ? (lang === 'th' ? 'เปิด' : 'on') : (lang === 'th' ? 'ปิด' : 'off'));
+    pin.title = `${t('alwaysOnTop')}: ${t(ws.alwaysOnTop ? 'on' : 'off')}`;
+    for (const [name, key] of [['refresh', 'refresh'], ['mode', 'mode'], ['settings', 'tipSettings'], ['hide', 'tipHide']]) {
+      $toolbar.querySelector(`[data-act="${name}"]`).title = t(key);
+    }
     const list = providers();
     let html;
     if (!list.length) {
-      html = `<div class="empty"><b>AI Quota Monitor</b><span class="muted">${lang === 'th' ? 'ยังไม่ได้เลือกบริการที่จะแสดง' : 'No services selected.'}</span><button class="linkbtn" data-act="settings">${esc(t('settings'))}</button></div>`;
+      html = `<div class="empty"><b>AI Quota Monitor</b><span class="muted">${esc(t('noServices'))}</span><button class="linkbtn" data-act="settings">${esc(t('settings'))}</button></div>`;
     } else {
       html = ({ detailed: renderDetailed, compact: renderCompact, rings: renderRings, mini: renderMini, graph: renderGraph })[ws.mode](list);
     }

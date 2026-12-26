@@ -133,12 +133,14 @@ Problems met during development and how they were solved, so they are not repeat
 | 2026-12-17 | Widget did not appear after Windows sign-in until the tray icon was clicked | Root cause on Koh-ROG: `startup.startHidden` was on (set off). 1.0.3 also adds a show fallback and re-reveals during the first 30 s |
 | 2026-12-19 | macOS: text black (theme colour only on body) | Set `color` on `.widget` |
 | 2026-12-19 | macOS: widget vanished on click-away and on Show Desktop | Native NSWindow Stationary + hidesOnDeactivate NO (1.1.1) |
+| 2026-12-26 | English existed but its switch was hard to find; ring caption overlapped in English | Bilingual Language submenu, labelled toggle in Settings, smaller long caption (1.2.0) |
 | 2026-12-17 | User prefers not to use GitHub Actions | Workflow made manual-only; releases built locally and uploaded with `gh release create` |
 
 ## History
 
 | Version | Date | Notes |
 |---|---|---|
+| 1.2.0 | 2026-12-26 | Language submenu and toggle (Thai / English); tooltips and captions follow the language |
 | 1.1.1 | 2026-12-19 | macOS: widget stays on Show Desktop / click-away; menu-bar click brings it back |
 | 1.1.0 | 2026-12-19 | macOS version (menu-bar app, floating panel, Keychain for Claude Code) |
 | 1.0.3 | 2026-12-17 | Reliable show after Windows sign-in; launch at start-up on by default |

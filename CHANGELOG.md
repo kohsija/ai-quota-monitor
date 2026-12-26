@@ -3,6 +3,18 @@
 All notable changes to AI Quota Monitor are recorded here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-26
+
+### Added
+- **ภาษา / Language** submenu in the widget right-click menu and the tray / menu-bar menu. The label is bilingual,
+  so it can be found whichever language is active. The change applies immediately.
+- The language switch in Settings is now a labelled ไทย / English toggle instead of a small globe drop-down.
+
+### Fixed
+- Rings mode: the "5-HOUR LEFT" caption no longer overlaps the inner ring in English.
+- Widget toolbar tooltips and the Settings window title follow the chosen language.
+- "Reset all settings" keeps the chosen language instead of switching back to Thai.
+
 ## [1.1.1] - 2026-12-19
 
 ### Fixed (macOS)

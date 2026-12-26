@@ -129,3 +129,21 @@ test('i18n duration formatting', () => {
   assert.strictEqual(I.duration(3 * 86400000 + 4 * 3600000, 'th'), '3 วัน 4 ชม.');
   assert.strictEqual(I.t('th', 'lowBody', { r: 9, t: 'x' }), 'เหลือ 9% · รีเซ็ตใน x');
 });
+
+test('every UI string exists in both languages', () => {
+  const { STR, LANGUAGES } = require('../src/shared/i18n');
+  assert.deepEqual(LANGUAGES.map((l) => l.id).sort(), Object.keys(STR).sort());
+  assert.deepEqual(Object.keys(STR.th).sort(), Object.keys(STR.en).sort());
+  for (const [k, v] of Object.entries(STR.en)) assert.doesNotMatch(v, /[\u0E00-\u0E7F]/, `Thai text in English string ${k}`);
+});
+
+test('resetting settings keeps the chosen language', () => {
+  const dir = require('fs').mkdtempSync(require('path').join(require('os').tmpdir(), 'aqm-'));
+  const { Store } = require('../src/main/store');
+  const s = new Store(dir);
+  s.update({ language: 'en', widget: { theme: 'neon' } });
+  s.reset();
+  assert.equal(s.get().language, 'en');
+  assert.notEqual(s.get().widget.theme, 'neon');
+  s.flush();
+});

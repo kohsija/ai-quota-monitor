@@ -140,6 +140,7 @@ body.font-mono { font-family: "SF Mono", Menlo, "Cascadia Mono", "Consolas", "No
 .widget[data-theme="neon"] .ring .arc { filter: drop-shadow(0 0 4px currentColor); }
 .ring .c1 { font-size: 19px; font-weight: 750; fill: var(--fg); letter-spacing: -.5px; }
 .ring .c2 { font-size: 7.5px; fill: var(--muted); font-weight: 600; letter-spacing: .3px; }
+.mode-rings .ring .c2.long { font-size: 6.2px; letter-spacing: 0; }
 .ringbox .rname { display: flex; align-items: center; gap: .4em; font-size: .9em; }
 .ringbox .rlegend { display: flex; gap: .7em; font-size: .72em; color: var(--muted); }
 .ringbox .rlegend i { display: inline-block; width: .55em; height: .55em; border-radius: 50%; margin-right: .3em; vertical-align: middle; }

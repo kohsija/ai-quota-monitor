@@ -18,6 +18,7 @@
       t_midnight: 'Midnight glass', t_frost: 'Frost (light)', t_neon: 'Neon', t_mono: 'Monochrome', t_sunset: 'Sunset', t_ocean: 'Ocean',
       lowTitle: '{p}: {w} quota low', lowBody: '{r}% left · resets in {t}',
       resetTitle: '{p}: {w} quota reset', resetBody: 'You have {r}% available again.',
+      tipSettings: 'Settings', tipHide: 'Hide', on: 'on', off: 'off', now: 'now', noServices: 'No services selected.',
       noData: 'No quota data yet', freePlan: 'No usage limits reported for this plan',
       src_web: 'web session', src_codex: 'Codex CLI', 'src_claude-code': 'Claude Code', src_demo: 'demo',
       hidden: 'Hidden', models: 'Models',
@@ -38,11 +39,15 @@
       t_midnight: 'Midnight glass', t_frost: 'Frost (สว่าง)', t_neon: 'Neon', t_mono: 'ขาวดำ', t_sunset: 'Sunset', t_ocean: 'Ocean',
       lowTitle: '{p}: โควต้า{w}ใกล้หมด', lowBody: 'เหลือ {r}% · รีเซ็ตใน {t}',
       resetTitle: '{p}: โควต้า{w}รีเซ็ตแล้ว', resetBody: 'กลับมาใช้ได้ {r}% แล้ว',
+      tipSettings: 'ตั้งค่า', tipHide: 'ซ่อน', on: 'เปิด', off: 'ปิด', now: 'ตอนนี้', noServices: 'ยังไม่ได้เลือกบริการที่จะแสดง',
       noData: 'ยังไม่มีข้อมูลโควต้า', freePlan: 'แพ็กเกจนี้ไม่มีการรายงานโควต้า',
       src_web: 'เว็บ', src_codex: 'Codex CLI', 'src_claude-code': 'Claude Code', src_demo: 'ตัวอย่าง',
       hidden: 'ซ่อนอยู่', models: 'โมเดล',
     },
   };
+
+  /** Selectable UI languages, each named in its own language. */
+  const LANGUAGES = [{ id: 'th', name: 'ไทย' }, { id: 'en', name: 'English' }];
 
   function t(lang, key, vars) {
     const d = STR[lang] || STR.en;
@@ -79,7 +84,7 @@
     return t(lang, w.label);
   }
 
-  const api = { t, duration, windowTitle, STR };
+  const api = { t, duration, windowTitle, STR, LANGUAGES };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.I18N = api;
 })(typeof window !== 'undefined' ? window : this);

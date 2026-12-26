@@ -155,6 +155,9 @@
 
   function applyI18n() {
     document.documentElement.lang = lang;
+    document.title = `AI Quota Monitor — ${tt('settings').replace('…', '')}`;
+    langSeg.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    document.getElementById('hkStatus').textContent = '';
     document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = tx(el.dataset.i18n); });
     document.getElementById('mouseTips').innerHTML = ['tipDrag', 'tipDbl', 'tipRight', 'tipWheel', 'tipTray'].map((k) => `<li>${esc(tx(k))}</li>`).join('');
   }
@@ -190,6 +193,10 @@
         <b>${esc(tt('t_' + k))}</b></button>`;
     }).join('');
   }
+  const langSeg = document.getElementById('langSeg');
+  langSeg.innerHTML = I18N.LANGUAGES.map((l) => `<button type="button" data-lang="${l.id}" lang="${l.id}">${esc(l.name)}</button>`).join('');
+  langSeg.addEventListener('click', (e) => { const b = e.target.closest('[data-lang]'); if (b) update('language', b.dataset.lang); });
+
   document.getElementById('modes').addEventListener('click', (e) => { const b = e.target.closest('[data-mode]'); if (b) update('widget.mode', b.dataset.mode); });
   document.getElementById('themes').addEventListener('click', (e) => { const b = e.target.closest('[data-theme]'); if (b) update('widget.theme', b.dataset.theme); });
   document.getElementById('swapOrder').addEventListener('click', () => update('widget.order', [...st.settings.widget.order].reverse()));

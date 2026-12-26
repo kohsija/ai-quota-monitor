@@ -181,9 +181,10 @@ class Store extends EventEmitter {
     return this.get();
   }
 
+  /** Back to defaults, but keep the chosen language so the UI stays readable. */
   reset() {
     const prev = this.data;
-    this.data = sanitize({});
+    this.data = sanitize({ language: prev.language });
     this._scheduleSave();
     this.emit('change', this.get(), prev);
     return this.get();

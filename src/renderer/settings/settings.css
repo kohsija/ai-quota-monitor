@@ -19,7 +19,11 @@ body {
 .tab:hover { background: var(--panel2); color: var(--fg); }
 .tab.active { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--fg); font-weight: 600; }
 .navfoot { margin-top: auto; padding: 8px; }
-.lang { display: flex; gap: 8px; align-items: center; }
+.lang { display: grid; gap: 6px; font-size: 12px; color: var(--muted); }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 3px; border: 1px solid var(--line); border-radius: 9px; background: #ffffff0a; }
+.seg button { border: 0; border-radius: 6px; padding: 6px 4px; background: none; color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
+.seg button:hover { background: #ffffff12; }
+.seg button[aria-pressed="true"] { background: #ffffff24; color: #fff; font-weight: 600; }
 main { overflow: auto; padding: 28px 34px 60px; }
 .page { display: none; max-width: 860px; }
 .page.active { display: block; animation: fade .18s ease; }

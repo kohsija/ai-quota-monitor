@@ -347,6 +347,7 @@ function menuTemplate() {
     { label: tr('refresh'), click: () => refreshAll({ force: true }) },
     { type: 'separator' },
     { label: tr('mode'), submenu: MODES.map((m) => ({ label: tr('m_' + m), type: 'radio', checked: s.widget.mode === m, click: () => store.update({ widget: { mode: m } }) })) },
+    { label: 'ภาษา / Language', submenu: I18N.LANGUAGES.map((l) => ({ label: l.name, type: 'radio', checked: s.language === l.id, click: () => store.update({ language: l.id }) })) },
     { label: tr('theme'), submenu: THEMES.map((m) => ({ label: tr('t_' + m), type: 'radio', checked: s.widget.theme === m, click: () => store.update({ widget: { theme: m } }) })) },
     { type: 'separator' },
     { label: tr('lock'), type: 'checkbox', checked: s.widget.lockPosition, click: (i) => store.update({ widget: { lockPosition: i.checked } }) },
@@ -403,6 +404,8 @@ function updateTray() {
 }
 
 // ---------------------------------------------------------------- settings window
+const settingsTitle = () => `AI Quota Monitor — ${tr('settings').replace('…', '')}`;
+
 function openSettings(tab) {
   if (settingsWin && !settingsWin.isDestroyed()) {
     settingsWin.show(); settingsWin.focus();
@@ -411,11 +414,12 @@ function openSettings(tab) {
   }
   settingsWin = new BrowserWindow({
     width: 940, height: 700, minWidth: 760, minHeight: 560, show: false,
-    title: 'AI Quota Monitor — Settings', icon: path.join(ASSETS, 'icon.png'),
+    title: settingsTitle(), icon: path.join(ASSETS, 'icon.png'),
     backgroundColor: '#0f1117', autoHideMenuBar: true,
     webPreferences: { preload: PRELOAD, contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: false, devTools: !app.isPackaged },
   });
   settingsWin.setMenu(null);
+  settingsWin.on('page-title-updated', (e) => e.preventDefault());
   settingsWin.loadFile(path.join(RENDERER, 'settings', 'index.html'), tab ? { hash: tab } : undefined);
   settingsWin.webContents.setWindowOpenHandler(({ url }) => { safeOpenExternal(url); return { action: 'deny' }; });
   settingsWin.once('ready-to-show', () => settingsWin.show());
@@ -483,7 +487,7 @@ function openLogin(id) {
 async function signOut(id) {
   if (id === 'claude') await claude.signOutClaude();
   else await chatgpt.signOutChatGPT();
-  snapshots[id] = { id, status: 'auth', windows: [], extras: [], error: tr('notSignedIn') };
+  snapshots[id] = { id, status: 'auth', windows: [], extras: [], error: null };
   broadcast();
   refreshProvider(id, { force: true });
 }
@@ -597,6 +601,7 @@ app.whenReady().then(async () => {
     const p = prev; prev = next;
     applyWidgetSettings();
     if (p.refresh.intervalSec !== next.refresh.intervalSec) scheduleRefresh();
+    if (p.language !== next.language && settingsWin && !settingsWin.isDestroyed()) settingsWin.setTitle(settingsTitle());
     if (JSON.stringify(p.hotkeys) !== JSON.stringify(next.hotkeys)) registerHotkeys();
     if (p.startup.launchAtLogin !== next.startup.launchAtLogin) applyLoginItem();
     if (JSON.stringify(p.sources) !== JSON.stringify(next.sources)) { nextAllowed.claude = nextAllowed.chatgpt = 0; refreshAll({ force: true }); }
@@ -636,10 +641,10 @@ async function runScreenshots(dir) {
     ['detailed', 'midnight'], ['compact', 'midnight'], ['rings', 'midnight'], ['mini', 'midnight'], ['graph', 'midnight'],
     ['detailed', 'frost'], ['rings', 'neon'], ['compact', 'sunset'], ['graph', 'ocean'], ['mini', 'mono'],
   ];
-  store.update({ demo: true });
+  store.update({ demo: true, ...(process.env.AQM_SHOT_LANG ? { language: process.env.AQM_SHOT_LANG } : {}) });
   await wait(1500);
   for (const [mode, theme, extra] of combos) {
-    store.update({ widget: { mode, theme, orientation: extra === 'h' ? 'horizontal' : 'vertical', language: undefined } });
+    store.update({ widget: { mode, theme, orientation: extra === 'h' ? 'horizontal' : 'vertical' } });
     await wait(900);
     const img = await widget.webContents.capturePage();
     fs.writeFileSync(path.join(dir, `${mode}-${theme}${extra ? '-' + extra : ''}.png`), img.toPNG());
