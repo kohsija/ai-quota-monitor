@@ -3,10 +3,11 @@
 All notable changes to AI Quota Monitor are recorded here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.2.1] - 2026-12-27
 
-### Fixed
-- macOS: the widget now stays in place on Show Desktop and in Mission Control, with "Always on top" on or off.
+### Fixed (macOS)
+- The widget now stays in place on Show Desktop and in Mission Control, with "Always on top" on or off.
+  Before, macOS swept it to the screen edge together with the other windows.
 
 ## [1.2.0] - 2026-12-26
 

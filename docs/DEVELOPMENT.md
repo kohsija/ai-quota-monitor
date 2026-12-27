@@ -27,7 +27,7 @@ src/preload/preload.js    window.aqm bridge (contextIsolation, sandbox)
 src/renderer/widget/      widget UI: 5 modes, 6 themes, auto-size via ResizeObserver
 src/renderer/settings/    settings UI: 7 tabs, TH/EN
 src/shared/i18n.js        strings and duration formatting
-test/parse.test.js        12 unit tests
+test/parse.test.js        15 unit tests
 scripts/prepare-native.js copies koffi win32_x64 binary to build/koffi
 .github/workflows/build.yml  manual-only Windows build (workflow_dispatch); releases are built locally
 ```
@@ -90,9 +90,13 @@ Releases are built on the developer's Windows PC, not on GitHub Actions.
 - Same source as Windows; platform code is guarded by `process.platform` (`IS_MAC` in main.js).
 - Widget window uses `type: 'panel'` + `setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true })`;
   the Dock icon is hidden (`LSUIElement` + `app.dock.hide()`); tray uses `trayTemplate.png` (+ `@2x`).
-- `src/main/macos.js` (koffi → libobjc): sets NSWindow `collectionBehavior` |= Stationary | CanJoinAllSpaces |
+- `src/main/macos.js` (koffi → libobjc): sets NSWindow `collectionBehavior` to Stationary | CanJoinAllSpaces |
   FullScreenAuxiliary | IgnoresCycle and `hidesOnDeactivate = NO`, re-applied after every Electron
-  always-on-top / workspace call. Stationary is what keeps the widget in place on Show Desktop.
+  always-on-top / workspace call. Stationary keeps the widget in place on Show Desktop, but only once the
+  conflicting flags Electron sets (Managed, FullScreenPrimary) are cleared: value 337, not 469.
+  It works at every window level, so "Always on top" can be off. With the option off, Managed is set instead.
+- To check it: `open -a "Mission Control" --args 1` toggles Show Desktop; compare the widget's `kCGWindowBounds` from
+  `CGWindowListCopyWindowInfo` before and during. An ordinary window must move, or the check proves nothing.
 - koffi binaries for macOS are staged with `npm run prepare:native:mac` (darwin_arm64 + darwin_x64) and shipped as
   extra resources; `dist:mac` runs it automatically.
 - Claude Code credentials: macOS Keychain service `Claude Code-credentials`, read with
@@ -132,14 +136,16 @@ Problems met during development and how they were solved, so they are not repeat
 | 2026-12-17 | Snap left an 8 px gap from the screen edge | 1.0.2: flush snap + `snapGap` setting |
 | 2026-12-17 | Widget did not appear after Windows sign-in until the tray icon was clicked | Root cause on Koh-ROG: `startup.startHidden` was on (set off). 1.0.3 also adds a show fallback and re-reveals during the first 30 s |
 | 2026-12-19 | macOS: text black (theme colour only on body) | Set `color` on `.widget` |
-| 2026-12-19 | macOS: widget vanished on click-away and on Show Desktop | Native NSWindow Stationary + hidesOnDeactivate NO (1.1.1) |
+| 2026-12-19 | macOS: widget vanished on click-away and on Show Desktop | Native NSWindow Stationary + hidesOnDeactivate NO (1.1.1); this fixed click-away only, see 2026-12-27 |
 | 2026-12-26 | English existed but its switch was hard to find; ring caption overlapped in English | Bilingual Language submenu, labelled toggle in Settings, smaller long caption (1.2.0) |
+| 2026-12-27 | macOS: Show Desktop still swept the widget to the screen edge | Managed and other mutually exclusive `collectionBehavior` flags conflicted with Stationary; they are now cleared first (1.2.1) |
 | 2026-12-17 | User prefers not to use GitHub Actions | Workflow made manual-only; releases built locally and uploaded with `gh release create` |
 
 ## History
 
 | Version | Date | Notes |
 |---|---|---|
+| 1.2.1 | 2026-12-27 | macOS: widget really stays in place on Show Desktop and in Mission Control |
 | 1.2.0 | 2026-12-26 | Language submenu and toggle (Thai / English); tooltips and captions follow the language |
 | 1.1.1 | 2026-12-19 | macOS: widget stays on Show Desktop / click-away; menu-bar click brings it back |
 | 1.1.0 | 2026-12-19 | macOS version (menu-bar app, floating panel, Keychain for Claude Code) |
