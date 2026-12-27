@@ -6,7 +6,9 @@
  *
  *   - collectionBehavior |= Stationary   → "Show Desktop" (F11, gesture, hot
  *     corner) and Mission Control leave the widget where it is instead of
- *     sweeping it off-screen like normal windows.
+ *     sweeping it off-screen like normal windows. Electron leaves Managed set,
+ *     and macOS ignores Stationary while Managed is also set, so the
+ *     conflicting flags must be cleared too.
  *   - collectionBehavior |= CanJoinAllSpaces | FullScreenAuxiliary | IgnoresCycle
  *     → visible on every Space and over full-screen apps, skipped by Cmd+`.
  *   - hidesOnDeactivate = NO             → a panel must not hide when another
@@ -18,9 +20,14 @@
 
 const NSWindowCollectionBehaviorCanJoinAllSpaces = 1 << 0;
 const NSWindowCollectionBehaviorMoveToActiveSpace = 1 << 1;
+const NSWindowCollectionBehaviorManaged = 1 << 2;
+const NSWindowCollectionBehaviorTransient = 1 << 3;
 const NSWindowCollectionBehaviorStationary = 1 << 4;
+const NSWindowCollectionBehaviorParticipatesInCycle = 1 << 5;
 const NSWindowCollectionBehaviorIgnoresCycle = 1 << 6;
+const NSWindowCollectionBehaviorFullScreenPrimary = 1 << 7;
 const NSWindowCollectionBehaviorFullScreenAuxiliary = 1 << 8;
+const NSWindowCollectionBehaviorFullScreenNone = 1 << 9;
 
 let api = null;
 
@@ -56,6 +63,21 @@ function nsWindowOf(win) {
   return a.msgPtr(view, a.sel('window'));
 }
 
+/**
+ * Turn a window's current collectionBehavior into the widget's. Flags within a
+ * group (Spaces, Exposé, window cycling, full screen) are mutually exclusive, so
+ * the others in the group are cleared; unrelated flags are kept.
+ */
+function widgetCollectionBehavior(cb, stayOnShowDesktop = true) {
+  cb &= ~(NSWindowCollectionBehaviorMoveToActiveSpace
+    | NSWindowCollectionBehaviorManaged | NSWindowCollectionBehaviorTransient | NSWindowCollectionBehaviorStationary
+    | NSWindowCollectionBehaviorParticipatesInCycle
+    | NSWindowCollectionBehaviorFullScreenPrimary | NSWindowCollectionBehaviorFullScreenNone);
+  cb |= NSWindowCollectionBehaviorCanJoinAllSpaces | NSWindowCollectionBehaviorIgnoresCycle | NSWindowCollectionBehaviorFullScreenAuxiliary;
+  cb |= stayOnShowDesktop ? NSWindowCollectionBehaviorStationary : NSWindowCollectionBehaviorManaged;
+  return cb;
+}
+
 /** Apply widget window behaviour. Safe to call repeatedly. */
 function applyWidgetBehavior(win, { stayOnShowDesktop = true } = {}) {
   const a = load();
@@ -63,11 +85,7 @@ function applyWidgetBehavior(win, { stayOnShowDesktop = true } = {}) {
   try {
     const w = nsWindowOf(win);
     if (!w) return false;
-    let cb = Number(a.msgGetU64(w, a.sel('collectionBehavior')));
-    cb |= NSWindowCollectionBehaviorCanJoinAllSpaces | NSWindowCollectionBehaviorFullScreenAuxiliary | NSWindowCollectionBehaviorIgnoresCycle;
-    cb &= ~NSWindowCollectionBehaviorMoveToActiveSpace; // can't be combined with CanJoinAllSpaces
-    if (stayOnShowDesktop) cb |= NSWindowCollectionBehaviorStationary;
-    else cb &= ~NSWindowCollectionBehaviorStationary;
+    const cb = widgetCollectionBehavior(Number(a.msgGetU64(w, a.sel('collectionBehavior'))), stayOnShowDesktop);
     a.msgSetU64(w, a.sel('setCollectionBehavior:'), BigInt(cb));
     const sHide = a.sel('setHidesOnDeactivate:');
     if (a.msgResponds(w, a.sel('respondsToSelector:'), sHide)) a.msgSetBool(w, sHide, false);
@@ -78,4 +96,4 @@ function applyWidgetBehavior(win, { stayOnShowDesktop = true } = {}) {
   }
 }
 
-module.exports = { applyWidgetBehavior, loadMacos: load };
+module.exports = { applyWidgetBehavior, widgetCollectionBehavior, loadMacos: load };

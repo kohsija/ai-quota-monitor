@@ -147,3 +147,14 @@ test('resetting settings keeps the chosen language', () => {
   assert.notEqual(s.get().widget.theme, 'neon');
   s.flush();
 });
+
+test('macOS: widget collection behaviour has no conflicting flags', () => {
+  const { widgetCollectionBehavior: f } = require('../src/main/macos');
+  const electronDefault = 1 | 4 | 128 | 256; // CanJoinAllSpaces, Managed, FullScreenPrimary, FullScreenAuxiliary
+  const stay = 1 | 16 | 64 | 256; // CanJoinAllSpaces, Stationary, IgnoresCycle, FullScreenAuxiliary
+  const sweep = 1 | 4 | 64 | 256; // Managed instead of Stationary
+  assert.equal(f(electronDefault, true), stay);
+  assert.equal(f(electronDefault, false), sweep);
+  assert.equal(f(f(stay, false), true), stay);
+  assert.equal(f(electronDefault | 2 | 8 | 32 | 512 | 2048, true), stay | 2048); // unrelated flags are kept
+});
